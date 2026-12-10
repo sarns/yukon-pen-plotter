@@ -1,0 +1,254 @@
+# Mechanical design
+
+State: 2026-12-10. Everything described here is modelled in CAD. Nothing is built. Quantities and prices are in the [bill of materials](./bom.md). The reasoning behind the main choices is in the [decision records](./adr/README.md).
+
+![Overview](./images/overview-iso.png)
+
+## Key points
+
+| Topic | Decision |
+|---|---|
+| Kinematics | CoreXY: 2 fixed NEMA17 motors at the rear, 2 GT2 belts in two planes ([ADR 0003](./adr/0003-corexy-two-belt-planes.md)) |
+| Frame | Aluminium profile 2020, slot 6 ([ADR 0004](./adr/0004-frame-2020-slot6.md)) |
+| Guides | Linear rails MGN12H (2 × 400 mm Y, 1 × 500 mm X) ([ADR 0005](./adr/0005-mgn12h-rails-bohrers.md)) |
+| Pen | Servo MG90S ([ADR 0006](./adr/0006-servo-pen-lift-springs.md)) |
+| Endstops | 2 pieces (X left, Y rear) for homing ([ADR 0007](./adr/0007-endstops-nc-x-left-y-rear.md)) |
+| Electronics | Pimoroni Yukon (RP2040, MicroPython), 2 stepper modules DRV8424P, servo module, input module ([ADR 0011](./adr/0011-pimoroni-yukon.md)) |
+| Printed parts | Own printer, bed of 220 mm or more |
+| Budget | up to approx. €300 (the current list is above it, see the [BOM](./bom.md)) |
+
+## Dimensions
+
+| Dimension | Value |
+|---|---|
+| Frame outside | 500 × 460 mm |
+| Total footprint with motors | approx. 564 × 534 mm |
+| Travel | 430 × 332 mm by model limits (A3 landscape: 420 × 297 mm) |
+| Limits in the model | `cx` -215 to 215, `gy` 75 to 407 |
+| Belt plane A (red) | 68 mm above the table |
+| Belt plane B (green) | 79 mm above the table |
+
+The usable Y travel after homing is quoted as approx. 327 mm elsewhere in this repository (`Y_MAX` in `config.py` is 327.0). The 332 mm figure is the raw range of the model limits.
+
+## Endstops
+
+Requirement: the plotter finds its own zero after power-up, so the software is always calibrated to the same position.
+
+- One micro switch KW4-3Z-3 each for X and Y (20 × 10 × 6 mm, hole spacing 10 mm, metal lever). They are wired as normally closed (NC) against GND, so a cable break looks like a triggered switch ([ADR 0007](./adr/0007-endstops-nc-x-left-y-rear.md), [ADR 0018](./adr/0018-kw4-endstop-switch.md)).
+- **X:** left, triggers at `cx` approx. -216. From `cx` approx. -219 the pen carriage hits the gantry roller, so about 3 mm of overtravel remain.
+- **Y:** rear, triggers at `gy` approx. 404. The Y carriage reaches the rail end at `gy` approx. 407. There is no room at the front, where the pen would hit the frame brackets.
+- Homing runs with the pen raised: Y first towards the rear, then X to the left ([ADR 0017](./adr/0017-homing-y-before-x.md)). Afterwards the travel limits apply. With the Y switch at the rear, the front limit stays at `gy` ≥ 75. Y travel is then about 327 mm (A3 needs 297 mm).
+- The firmware side is in [firmware/README.md](../firmware/README.md).
+
+In the model, `Endschalterhalter_X` sits at the left end face of the gantry profile. The left edge of the pen carriage triggers it. `Endschalterhalter_Y` sits on the rear profile. The rear edge of the left gantry bracket triggers it.
+
+The endstops give the zero point and the travel limits. Steps per millimetre and squareness are calibrated additionally with a drawn test figure.
+
+## Belt path
+
+![Top view](./images/belts-top.png)
+
+The belts lie one above the other and do not cross. B is the mirror image of A.
+
+**Belt A:** carriage → gantry roller left → pulley motor A (rear left) → roller rear right → roller front right (180°) → gantry roller right → carriage.
+
+| Roller | Quantity | Where |
+|---|---|---|
+| Pulley GT2 20T, 5 mm bore | 2 | motors |
+| Toothed idler 20T, 5 mm bore | 6 | all corners, one per gantry end |
+| Smooth idler Ø 12, 5 mm bore | 2 | one per gantry end (belt back runs on it) |
+
+Belt length: A approx. 2.0 m, B approx. 2.1 m, plus the ends. Buy at least 4.5 m.
+
+Tensioning: before tightening, push the front idler blocks forward in the profile slot (only a few millimetres of travel).
+
+### Idler block anti-rotation
+
+Each block sits with two M5 screws in the upper slot of the side profile, 15 mm apart. The second screw sits on a 5 mm high foot behind the block, which reaches to y = 29.5. The Y rail starts at y = 30. Under the block, a feather key 5.8 × 1.5 mm runs over the full length in the slot opening. Belt pull can then not turn the block about the screw, and the block can still slide in Y for tensioning. Reasoning: [ADR 0014](./adr/0014-idler-block-anti-rotation.md).
+
+### Roller bearings
+
+All idlers have two pressed-in ball bearings ("dual ball bearing" in the shop). They turn on a fixed M5 screw as axle. Washers and spacer sleeves Ø 8 mm hold them at belt height and touch only the inner ring. The pulleys sit on the motor shafts and run in the motor bearings.
+
+| Rollers | Axle | Support |
+|---|---|---|
+| front (idler blocks) | cap screw M5 × 16 (DIN 912) from above into a threaded insert in the block, 1 mm washer below | one side only (cantilevered), lever approx. 5 mm above the block top |
+| rear (motor mounts) | M5 through the corner bridge into a threaded insert in the motor mount | both sides: motor mount below, corner bridge above ([ADR 0009](./adr/0009-corner-bridges.md)) |
+| gantry (toothed and smooth) | M5 × 30 from above, nut in the pocket of the gantry plate | both sides in the C-shaped gantry plate ([ADR 0013](./adr/0013-c-shaped-gantry-plates.md)) |
+
+The front rollers are the only ones supported on one side. At approx. 50 N belt pull (both runs) and a 5 mm lever this is uncritical for the screw and the insert. Whether the roller tilts under load and the belt wanders only shows once it is built. If so, add a bridge as at the rear.
+
+## Pen carriage
+
+![Pen carriage](./images/pen-carriage.png)
+
+- **Carriage** (`pen-carriage.stl`): plate at the front of the X carriage (4 × M3, 20 × 20 mm pattern), an arm over the gantry to a clamp tower behind it. The tower has one slot per belt plane with GT2 tooth grooves and two M3 clamp screws, so four belt ends in total.
+- **Pen holder** (`pen-holder.stl`): slides on two steel pins Ø 3 mm. V-seat and M4 clamp screw for pens Ø 8–12 mm.
+- **Lift:** servo MG90S. A pin on the servo horn engages a slot in the holder and lifts it at the top edge of the slot. Lift 5.2 mm ([ADR 0006](./adr/0006-servo-pen-lift-springs.md)).
+- **Contact force:** on each steel pin sits a compression spring (wire 0.3 mm, outer Ø 4 mm, free length 18 mm) between the upper tab of the carriage and a 5 mm deep pocket in the holder. With the pen down it is compressed to 15 mm, with the pen up to 9.8 mm. With an estimated 0.16 N/mm per spring, the pen presses with approx. 1 N on the paper. When lifting, the servo has to overcome approx. 2.7 N (it delivers approx. 18 N at the horn). With the pen down the pin hangs 2.3 mm free below the top edge of the slot. So the spring presses the pen down, and paper or pen height may vary by up to 2.3 mm. The spring force is calculated, not measured. Pens that press too hard scratch, then use a softer spring.
+- **Steel pin assembly** ([ADR 0015](./adr/0015-steel-pins-from-below.md)): The holes in the lower tab go through, those in the upper tab are blind holes (above it sits the servo mount on the right).
+  1. Put the springs into the pockets of the holder.
+  2. Slide the holder between the tabs and press it down approx. 3 mm against the springs (holder 24 mm plus spring protrusion 13 mm, gap 34 mm).
+  3. Press the pins, with slightly chamfered ends, from below through the lower tab, the holder and the spring into the upper blind hole (press fit in both tabs). At the bottom they stay 1 mm short.
+  4. Only then fit the servo horn with the pin in the slot and clamp the pen.
+- Firmware: `Z5` or `M5` lifts, `Z0` or `M3` lowers. The end positions are set with `M280`.
+
+![Pen lift](./images/pen-lift.gif)
+
+In the model the parameter `servo` controls the lift: -20° pen down, +20° pen up. Servo horn, holder, pen and springs follow. The lift is `hub` = max(0; 11 mm · sin `servo` + 1.46 mm). The holder therefore only lifts from approx. -7.6° and reaches 5.2 mm at +20°. The motion study `Stifthub` lifts and lowers once. Set the `M280` end positions so that the pin hangs free at the bottom and the pen is approx. 5 mm clear at the top.
+
+## Electronics
+
+Controller: [Pimoroni Yukon](https://shop.pimoroni.com/en-eu/products/yukon) with RP2040 and six module slots ([ADR 0011](./adr/0011-pimoroni-yukon.md)). The firmware is MicroPython with Pimoroni's Yukon library, plus our own files from [`firmware/src/`](../firmware/src/). Pimoroni built a plotter example with this library. Our firmware uses its stepper class `OkayStepper`, but computes CoreXY, lifts the pen with a servo and accepts G-code over USB.
+
+| Slot | Module | Connected |
+|---|---|---|
+| 1 | Dual Motor / Bipolar Stepper (DRV8424P) | motor A, rear left |
+| 2 | Dual Motor / Bipolar Stepper (DRV8424P) | motor B, rear right |
+| 3 | Quad Servo Regulated (5 V) | servo MG90S |
+| 5 | Quad Servo Direct, used only as inputs | endstops X and Y |
+| 4, 6 | free | |
+
+- **Slots:** steppers run on the PWM hardware. Slots 1 and 5 share PWM channels, and so do 2 and 6. So the motor modules go in 1 and 2 ([ADR 0012](./adr/0012-yukon-slot-assignment.md)).
+- **Power:** power supply 12 V / 3 A to the Yukon (allowed 5 to 17 V). A DC socket 5.5 × 2.1 with cable is soldered to the XT30 lead. A cable tie on the Yukon mount serves as strain relief. There is no fixed panel socket ([ADR 0022](./adr/0022-yukon-mount-no-dc-jack.md)). One module delivers 1.6 A continuous per coil, the motors are rated 1.7 A. The current limit is set to 1.14 A.
+- **Endstops:** connect only signal and GND on the Direct module. The middle pin carries the 12 V of the power supply.
+- **Operation:** button B runs homing, button A draws the file `drawing.gcode` from the Yukon, BOOT stops. From the PC, `firmware/tools/send.py` sends a G-code file line by line.
+- **Limits:** no look-ahead over several lines (each line starts and ends at 20 mm/s, straight runs up to 40 mm/s), 0.025 mm resolution, step pulses come from MicroPython timers. This should do for a pen plotter, but it is not tested.
+- Size of the Yukon: 84 × 67 mm, four M2.5 holes, each 3 mm from the edge.
+
+![Yukon mount](./images/yukon-mount.png)
+
+- **Yukon mount** (`yukon-mount.stl`): 4 mm base plate on the table behind the rear profile (x -110…-10, y 458.5…541). A vertical plate on the profile with 2 × M5 and a slot nut plus feather key in the outer slot. The board sits on four standoffs 12 mm high (self-tapping M2.5 × 8 in Ø 2.2), with a window in the base below it. The top of the modules is at z approx. 34, and the belts only run above it from z = 65. The Yukon model comes from GrabCAD ([Pimoroni Yukon with modules](https://grabcad.com/library/pimoroni-yukon-with-modules-1)) and is inserted as component `Yukon`. USB-C and XT30 point right, buttons A, B and BOOT point left. The modules in the GrabCAD model are Big Motor and Proto modules, not the stepper and servo modules used here. The footprint is the same. The mount is printed lying on the floor, without supports.
+- Wiring, cable lengths and pin assignment: [wiring.md](./wiring.md).
+
+## Printed parts
+
+Files are in [`print/`](../print/). The CAD model keeps the original German body names, so the table maps each STL to its CAD body.
+
+| STL file | CAD body | Function |
+|---|---|---|
+| `motor-mount-left.stl` | `Motorhalter_links` | Motor A, roller for belt B behind it; cable passage 8 × 7 mm at the bottom of the flange wall |
+| `motor-mount-right.stl` | `Motorhalter_rechts` | Motor B, roller for belt A in front of it |
+| `idler-block-left.stl`, `idler-block-right.stl` | `Umlenkblock_links`, `Umlenkblock_rechts` | front rollers |
+| `gantry-plate-left.stl`, `gantry-plate-right.stl` | `Gantryplatte_links`, `Gantryplatte_rechts` | roller carrier in C shape on the gantry profile (bottom, top, web at the rear) |
+| `gantry-bracket-left.stl`, `gantry-bracket-right.stl` | `Gantryhalter_links`, `Gantryhalter_rechts` | connect Y carriage and gantry profile |
+| `pen-carriage.stl` | `Stiftschlitten` | carriage with belt clamps and servo mount |
+| `pen-holder.stl` | `Stifthalter` | pen holder that moves vertically, with spring pockets |
+| `endstop-holder-x.stl`, `endstop-holder-y.stl` | `Endschalterhalter_X`, `Endschalterhalter_Y` | holders for the micro switches |
+| `corner-bridge-left.stl`, `corner-bridge-right.stl` | `Eckbruecke_links`, `Eckbruecke_rechts` | upper support of the rear corner rollers |
+| `chain-mount-y.stl` | `Kettenhalter_Y` | fixed end of the Y drag chain at the left profile |
+| `yukon-mount.stl` | `Yukonhalter` | carrier for the Yukon behind the rear profile |
+
+Proposal: PETG, 4 perimeters, 40 % infill. Motor mounts and the pen carriage (arm, servo block) need supports. Print the gantry plates lying on the web. Print the Yukon mount lying on its base, without supports.
+
+### Gantry plates
+
+![Gantry plate left](./images/gantry-plate.png)
+
+Lower and upper plate are one part, joined by a 4 mm thick web at the rear ([ADR 0013](./adr/0013-c-shaped-gantry-plates.md)). Roller and sleeves are slid in from the front, the M5 screw comes from above, and the nut sits in a hexagonal pocket on top of the lower plate. The pocket is rotated so that it does not cut into the M4 countersinks. The nut takes about 3 mm of thread with M5 × 30. The web is 27 mm long on the left and only 12 mm on the right, because on the right the X drag chain reaches the plate when the carriage is fully right.
+
+On the profile the lower plate sits with two M4 countersunk screws in the upper slot, at x = ±236.5 and ±226, 10.5 mm apart so that two slot nuts fit side by side. For the inner screw, the lower plate has a tongue (13 × 20 × 5 mm) out to x = ±219. Further out did not work: there is no room for a slot nut before the profile end, and the countersink would cut into the nut pocket of the roller.
+
+## Frame corners
+
+- All four corners have an end-face joint ([ADR 0004](./adr/0004-frame-2020-slot6.md)). Cut an M5 thread (approx. 15 mm deep) into the core bore of the front and rear profile ends. Drill the side profile through crosswise with Ø 5.5, 10 mm from the end, centred. Use a cap screw M5 × 30 (DIN 912) from outside. Check the core bore of the purchased profile first (Ø 4.2 is usual for M5).
+- In addition, each corner has a standard aluminium bracket 20 × 20 for slot 6 on the inside ([alu-verkauf.de S206WS20A](https://alu-verkauf.de/en/products/s206ws20a), `Winkel_VL`, `_VR`, `_HL`, `_HR` in the model; [ADR 0016](./adr/0016-standard-corner-brackets.md)). All four are identical. Per bracket, one M5 × 8 with slot nut goes into the inner slot of the side profile and one into the inner slot of the front or rear profile. There are no printed corner parts on the frame any more.
+- The shop page gives no dimensions. Assumed in the model: outside size 20 × 20 × 20 mm, legs 4 mm, two triangular cheeks 2.5 mm, hole Ø 5.5 at 12 mm from the inner corner. The product picture shows a set with two screws and two hammer nuts. The text does not say so.
+- At the front the brackets limit the pen. At `cx` = ±215 the gantry only gets to `gy` = 75 at the profile. The Y travel is therefore about 327 mm. A3 landscape (297 mm) still fits. The sheet (from y = 45) does not touch the brackets.
+
+## Cable routing
+
+![Cable routing](./images/cable-routing.png)
+
+The complete cable path with lengths is in [wiring.md](./wiring.md). Servo and X endstop cables run in two drag chains 7 × 7 mm with bending radius 18 mm ([ADR 0008](./adr/0008-drag-chains.md)). In the model the chains are drawn as envelopes (black boxes) that follow `cx` and `gy`.
+
+- **X chain** (approx. 290 mm): lies behind the gantry profile on an aluminium angle 20 × 20 × 2 mm, 250 mm long, held by 3 × M5 and slot nuts in the rear slot. Fixed end at x = 0 on the angle, moving end under a plate on top of the pen carriage.
+- **Y chain** (approx. 245 mm): lies outside on the left on the table. Fixed end at `chain-mount-y` (`Kettenhalter_Y`, 2 × M5 into the outer slot of the left profile), moving end on an arm of the left gantry bracket.
+- From the fixed end of the X chain, the cables run with cable ties along the gantry to the left to the Y chain. The X endstop cable joins there.
+- Assembly: tighten the belt clamps on the carriage before fitting the X chain. The chain end then covers the upper clamp screws.
+
+## Fasteners per assembly
+
+Quantities and totals are in the [BOM](./bom.md). Here only lengths, head types and reasoning. Screw lengths follow [ADR 0020](./adr/0020-din912-screw-lengths.md).
+
+**Head types.** All screws without a stated type are cap screws (DIN 912) or button head. Countersunk screws are used only where "countersunk" is stated. The countersunk assortment in the BOM therefore only supplies the M4 × 10 and M5 × 10 countersunk screws plus nuts and washers, not the M5 axles.
+
+**Slot nuts.** All M5 slot nuts are hammer nuts for slot 6 ([ADR 0019](./adr/0019-hammer-nuts.md)). They can be put into the slot from above after assembly and turned across with the screw. Sliding T-nuts would have to be pushed in from the profile end before assembly.
+
+**Screw length in slot 6:** clamp thickness plus approx. 4 mm. A longer screw bottoms out in the slot before it tightens. That is why the screws at the gantry bracket and at endstop holder Y are only 6 mm long: under the head there is only 1.1 mm or 1.3 mm of plastic.
+
+### Belt drive
+
+| Part | Where |
+|---|---|
+| Threaded insert M5 | roller axles at the corners |
+| Cap screw M5 × 16 (DIN 912) | front corner rollers |
+| Cap screw M5 × 35 (DIN 912) | rear corner roller right (through the bridge) |
+| Cap screw M5 × 25 (DIN 912) | rear corner roller left (through the bridge) |
+| Cap screw M5 × 30 (DIN 912) + nut M5 (AF 8) | gantry rollers, nut in the pocket of the gantry plate |
+| Washer 1 mm | below the corner rollers |
+| Washer 1.5 mm | above the corner roller rear left |
+| Washer 1.5 mm | gantry rollers |
+| Spacer sleeve 8 / 5.3 × 12.5 mm | gantry rollers, corner roller rear right |
+| Screw M3 × 10 + threaded insert M3 | bridge foot to motor mount (from below; × 12 would hit the end of the insert hole at the top) |
+| Countersunk screw M3 × 8 | motors |
+| Countersunk screw M5 × 12 | motor mount into the end face of the side profile (x = ±240) |
+| Countersunk screw M5 × 10 | motor mount into the rear slot (x = ±215) |
+| Cap screw M5 × 10 | idler blocks (front and on the foot) |
+| Hammer nut M5 slot 6 | motor mounts, idler blocks |
+| Countersunk screw M4 × 10 + slot nut M4 | gantry plates (x = ±236.5 and ±226) |
+
+Assembly order: first screw the motor mounts to the frame, then insert the motors. The flange screws are covered afterwards. Of the two screws per mount, one goes into the end face of the side profile. Cut an M5 thread there. This screw is M5 × 12 so that enough thread engages. Longer does not work: it would hit the end screw of the corner at y = 450.
+
+### Frame corners
+
+| Part | Where |
+|---|---|
+| Cap screw M5 × 30 (DIN 912) | end-face joint |
+| Bracket 20 × 20 slot 6 (S206WS20A) | all corners, inside |
+| Screw M5 × 8 + slot nut M5 | brackets (according to the product picture included in the set) |
+
+### Carriage, gantry and endstops
+
+| Part | Where |
+|---|---|
+| Button head screw M3 × 8 (DIN 7984) | carriage to X carriage |
+| Button head screw M3 × 6 | gantry bracket to Y carriage |
+| Screw M3 × 10 | belt clamps |
+| Low-head screw M5 × 6 (ISO 7380) + slot nut M5 | gantry bracket to gantry profile |
+| Low-head screw M5 × 6 (ISO 7380) + slot nut M5 | endstop holder Y |
+| Cap screw M5 × 12 (DIN 912) | endstop holder X (thread in the profile end face) |
+| Screw M4 × 16 | pen clamp |
+| Screw M2 × 8 | servo |
+| Screw M2 × 10 + nut | micro switch KW4-3Z-3 (holes in the holder 10 mm apart) |
+| Steel pin Ø 3 × 43 mm | pen guide (press fit, pressed in from below); 43 mm is not a standard length, buy 3 × 45 and shorten |
+| Screw M3 × 8 + slot nut M3 | rails (25 mm pitch; the model has every hole, the BOM counts every second one plus reserve) |
+
+### Cable routing
+
+| Part | Where |
+|---|---|
+| Drag chain 7 × 7 mm, R 18, 1 m | both chains |
+| Aluminium angle 20 × 20 × 2 mm, 250 mm | rest for the X chain |
+| Screw M5 × 6 + slot nut M5 | aluminium angle |
+| Screw M5 × 8 + slot nut M5 | `chain-mount-y` |
+| Screw M3 × 8 + nut | chain ends |
+
+### Yukon mount
+
+| Part | Where |
+|---|---|
+| Screw M5 × 10 + slot nut M5 | Yukon mount |
+| Screw M2.5 × 8, self-tapping | Yukon onto the standoffs |
+
+## CAD files and parameters
+
+- `cad/yukon-pen-plotter.sc`: SolidCraft model ([ADR 0002](./adr/0002-solidcraft-single-source.md)). `cad/yukon-pen-plotter.step`: export for other CAD programs.
+- **`gy`** moves the gantry in Y, **`cx`** moves the carriage in X. Belts follow. The pen centre is at y = `gy` - 40. Limits: `cx` -215 to 215, `gy` 75 to 407.
+- **`servo`** lifts the pen: -20° down, +20° up.
+- **Motion studies:** `Verfahrweg` drives once through all four corners of the travel area (as GIF: [travel.gif](./images/travel.gif)). `Stifthub` lifts and lowers the pen once ([pen-lift.gif](./images/pen-lift.gif)).
+- The profiles reproduce the slot-6 cross section in simplified form (parameters `p20`, `nut6`, `wand`, `kern`): four slots with 6.2 mm opening and a rectangular chamber, core bore Ø 4.2.
+- Screws and slot nuts are simplified (group `Verbindungselemente`: head and shank as cylinder or cone, slot nut as a box 10 × 8.4 × 3.4 mm) with the lengths from the tables above.
+- Not modelled: small parts on the carriage (belt clamps, servo, micro switches, pen clamp), the nuts of the gantry rollers, threaded inserts and cable clips.
+- In the browser the bodies are sorted into groups (Rahmen, Y-Achse, Gantry, Stiftschlitten, Antrieb hinten, Umlenkung vorn, Riemen, Endschalter, Kabelführung, Elektronik).
+- Verification results: [verification.md](./verification.md). Open points: [open-issues.md](./open-issues.md).

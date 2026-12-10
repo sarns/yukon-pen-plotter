@@ -1,0 +1,122 @@
+# Bill of materials
+
+State: 2026-12-10. This file is the single source of truth for quantities, shops and prices. All prices include VAT. Status "read" means the price was on the linked product page on 2026-12-10 (price tier for 1-4 pieces, or configurator). "estimated" means the price is a guess. Nothing has been ordered and nothing has been put in a shopping cart.
+
+Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berrybase.de, **PI** = shop.pimoroni.com (shipped from the UK, customs and taxes already in the price according to the shop), **BO** = shop.bohrers.de.
+
+Note "not in stock": the price was read, but the page showed "no longer available". Look for a replacement. The price is then only a guide.
+
+Position numbers are kept stable. Positions 17 and 35 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
+
+## Mechanics
+
+| Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Aluminium profile 2020, slot 6, sides + front/rear | 4 × 460 mm, silver anodised, cut to length (€3.13 each) | 4 | AV | 3.13 | 12.52 | [AV configurator](https://alu-verkauf.de/en/products/aluminium-profile-profil-8s106b2020?sku=S106B2020&laenge=460&menge=4) | read |
+| 2 | Aluminium profile 2020, slot 6, gantry | 1 × 500 mm (€5.77/m) | 1 | AV | 3.36 | 3.36 | [AV configurator](https://alu-verkauf.de/en/products/aluminium-profile-profil-8s106b2020?sku=S106B2020&laenge=500) | read |
+| 3 | Linear guide MGN12H 400 mm | Rail + 1 carriage; according to the shop stiffer to move than HIWIN, origin not stated (stock: 12 pieces) | 2 | BO | 23.00 | 46.00 | [BO](https://shop.bohrers.de/linearfuehrung-400mm-mgn12h.html) | read |
+| 4 | Linear guide MGN12H 500 mm | Rail + 1 carriage; as pos 3, at least approx. 484 mm needed (stock: 14 pieces) | 1 | BO | 27.00 | 27.00 | [BO](https://shop.bohrers.de/linearfuehrung-400mm-mgn12h-556.html) | read |
+| 5 | Hammer nut M5, slot 6 (motor mounts, idler blocks, 2 each) | Can be turned into the slot afterwards; the €0.20 tier from 10 pieces applies together with pos 30 (29 pieces) | 6 | RB | 0.20 | 1.20 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
+
+Rails: see [ADR 0005](adr/0005-mgn12h-rails-bohrers.md). Hammer nuts: see [ADR 0019](adr/0019-hammer-nuts.md).
+
+## Drive
+
+| Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| 6 | NEMA17 17HS4417 (ACT) | 40 mm, 1.7 A, shaft 24 mm, open cable ends | 2 | RB | 14.78 | 29.56 | [RB](https://www.roboter-bausatz.de/p/act-nema-17-schrittmotor-17hs4417-2.6v-1.7a-40mm) | read |
+| 7 | GT2 belt 6 mm, open, fibre-reinforced | Sold by the metre, 5 m (tier from 5 pieces: €1.62/m) | 5 | RB | 1.62 | 8.10 | [RB](https://www.roboter-bausatz.de/p/yourdroid-gt2-zahnriemen-offen-6mm-1-meter-faserverstaerkt) | read |
+| 8 | Pulley GT2 20T, 5 mm bore, 6 mm belt | Aluminium | 2 | RB | 1.55 | 3.10 | [RB](https://www.roboter-bausatz.de/p/gt2-riemenscheibe-20-zaehne-5mm-bohrung-fuer-6mm-riemen) | read |
+| 9 | Toothed idler 20T, 5 mm bore | With dual ball bearing (tier from 5: €1.71) | 6 | RB | 1.71 | 10.26 | [RB](https://www.roboter-bausatz.de/p/gt2-riemenscheibe-20-zaehne-5mm-bohrung-mit-dual-kugellager) | read |
+| 10 | Smooth idler, 5 mm bore, 6 mm belt | "Flat belt pulley"; outer diameter not stated, the design assumes Ø 12 | 2 | RB | 2.63 | 5.26 | [RB](https://www.roboter-bausatz.de/p/gt2-zahnriemen-flachriemenscheibe-5mm) | read |
+
+## Electronics
+
+| Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| 11 | Pimoroni Yukon (Host Only, PIM687) | RP2040, 6 module slots, XT30 input 5-17 V, USB-C | 1 | PI | 29.69 | 29.69 | [PI](https://shop.pimoroni.com/en-eu/products/yukon?variant=41185258111059) | read |
+| 12 | Dual Motor / Bipolar Stepper Module (PIM693) | DRV8424P, 1 stepper motor per module, 1.6 A continuous | 2 | PI | 15.41 | 30.82 | [PI](https://shop.pimoroni.com/en-eu/products/dual-motor-bipolar-stepper-module-for-yukon) | read |
+| 13 | Power supply 12 V / 3 A | DC 5.5 × 2.1 mm | 1 | RB | 9.55 | 9.55 | [RB](https://www.roboter-bausatz.de/p/yourdroid-netzteil-12v-3a-5-5x2-1mm-dc-stecker) | read |
+| 14 | Servo MG90S (Tower Pro) | Metal gears | 1 | RB | 10.95 | 10.95 | [RB](https://www.roboter-bausatz.de/p/tower-pro-mg90s-digitaler-micro-servo-mit-metallgetriebe) | read |
+| 15 | Endstop switch KW4-3Z-3 | 20 × 10 × 6 mm, hole spacing 10 mm, metal lever, SPDT (NC usable); fits the switch holders. The earlier miniature switch (12 × 6 × 6 mm) did not fit | 2 | RB | 0.86 | 1.72 | [RB](https://www.roboter-bausatz.de/p/kw4-3z-3-mechanischer-endschalter) | read |
+| 16 | Quad Servo Module Regulated (PIM696) | 5 V regulator for the servo | 1 | PI | 15.41 | 15.41 | [PI](https://shop.pimoroni.com/en-eu/products/quad-servo-module-for-yukon?variant=41187321479251) | read |
+| 31 | Quad Servo Module Direct | Only used as inputs for the 2 endstops | 1 | PI | 5.89 | 5.89 | [PI](https://shop.pimoroni.com/en-eu/products/quad-servo-module-for-yukon?variant=41187321446483) | read |
+| 32 | XT30 Adapter Cable (XT30 with Leads) | Power supply to Yukon | 1 | PI | 4.70 | 4.70 | [PI](https://shop.pimoroni.com/en-eu/search?q=xt30) | read |
+| 34 | Silicone wire 24 AWG, 1 m, black + red (RBS15722) | Motors, servo, switches (tier 5-19 pieces) | 8 | RB | 1.21 | 9.68 | [RB](https://www.roboter-bausatz.de/p/1-meter-silikonkabel-24-awg-flexibel-schwarz-rot) | read |
+| 36 | Dupont cable female-female 10 cm, 40 pieces (RBS10525) | Switches at the Direct module, servo at the Regulated module | 1 | RB | 1.60 | 1.60 | [RB](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | read |
+| 37 | Heat-shrink tubing assortment 8 × 1 m (RBS12223) | Solder joints | 1 | RB | 2.59 | 2.59 | [RB](https://www.roboter-bausatz.de/p/8x-1m-schrumpfschlauch-sortiment-2mm-12mm) | read |
+| 38 | Cable ties 200 × 2.5 mm, 100 pieces | Gantry, strain relief | 1 | BB | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
+| 39 | DC socket 5.5 × 2.1 with cable (female) | Power supply to the XT30 lead, hanging free | 1 | | 1.50 | 1.50 | | estimated |
+| 40 | Wire end ferrules 0.25 mm², assortment | Motor terminals | 1 | | 3.00 | 3.00 | | estimated |
+| 41 | Compression spring, wire 0.3, outer Ø 4, length 18 mm | Contact pressure of the pen holder, 2 + spare (or an assortment) | 1 | | 2.00 | 2.00 | | estimated |
+| 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Yukon mount, cable clips | 1 | | 3.00 | 3.00 | | estimated |
+| 33 | Bracket 20 × 20 slot 6 (S206WS20A) | All four inner frame corners; according to the product image 2 screws and 2 hammer nuts per set, dimensions not stated; M5 × 30 from pos 20 | 4 | AV | 2.20 | 8.80 | [AV](https://alu-verkauf.de/en/products/s206ws20a) | read |
+
+Controller: see [ADR 0011](adr/0011-pimoroni-yukon.md) and [ADR 0012](adr/0012-yukon-slot-assignment.md). Switches: see [ADR 0018](adr/0018-kw4-endstop-switch.md). Frame brackets: see [ADR 0016](adr/0016-standard-corner-brackets.md). Soldered servo cable: see [ADR 0021](adr/0021-soldered-servo-cable.md).
+
+Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly pos 16) are no longer needed: motors go to screw terminals, servo and switches to pin headers. Pos 16 and 31 are two variants of the same product page; the part number PIM696 appeared there only for Regulated. The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0021](adr/0021-soldered-servo-cable.md)).
+
+## Fastening
+
+| Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| 18 | Slot nut M3, slot 6 (hammer nut) | MGN12 rails, 25 mm pitch, every 2nd hole: 8 + 8 + 10 = 26, +2 spare (tier from 5: €0.40) | 28 | RB | 0.40 | 11.20 | [RB](https://roboter-bausatz.de/p/m3-hammermutter-t-schlitz) | read |
+| 19 | Slot nut M4, slot 6 | Gantry plates (design: M4) | 4 | RB | 0.65 | 2.60 | [RB](https://www.roboter-bausatz.de/p/nutenstein-m4-fuer-2020-v-slot-aluminiumprofile-nut-6) | read |
+| 20 | Countersunk hex socket screw assortment | M4/M5/M6 in 10-30 mm with 70 nuts and washers each; only M4 × 10 countersunk (gantry plates), M5 × 10 countersunk (motor mounts) and M5 nuts and washers are needed from it. Roller axles and frame corners need cap head screws, see pos 21 | 1 | RB | 15.35 | 15.35 | [RB](https://www.roboter-bausatz.de/p/sortiment-senkkopf-innensechskantschrauben-585-teile) | read |
+| 21 | Screws: M3 × 8 (countersunk 8, cap head approx. 30 for rails), M5 × 12 countersunk (2, motor mounts), M5 × 10 cap head (4, idler blocks), M5 × 8 cap head (2, chain mount Y), M5 × 6 (9: pan head 6 for gantry brackets and endstop Y, cap head 3 for aluminium bracket), cap head DIN 912 M5 × 30 (8: frame corners 4, gantry rollers 4), M5 × 16 (2, front rollers), M5 × 12 (1, endstop holder X) | Not in the assortment of pos 20 | 1 | | 8.50 | 8.50 | | estimated |
+| 22 | Threaded insert M5 brass (Bossard BN1052, 9.5 mm) | Corner roller axles 4 + 2 spare (gantry now with nut) | 6 | BB | 0.28 | 1.68 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m5-laenge-9-5mm) | read |
+| 23 | Threaded insert M3 brass (Bossard BN1052, 5.8 mm) | €0.13 read, but out of stock; alternative: RB assortment 200 pieces €10.61 | 1 | | 2.00 | 2.00 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m3-laenge-5-8mm) | estimated |
+| 24 | Washers 1 mm / 1.5 mm, spacer sleeves 8/5.3 × 12.5 | Corner rollers, gantry rollers (4 + 4 + 4) | 1 | | 5.00 | 5.00 | | estimated |
+
+Screw lengths and why pos 20 does not cover them: see [ADR 0020](adr/0020-din912-screw-lengths.md).
+
+## Consumables
+
+| Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| 25 | PETG 1.75 mm, 1 kg (Sunlu, grey) | Approx. 0.5 kg used, the rest is left over | 1 | RB | 12.95 | 12.95 | [RB](https://www.roboter-bausatz.de/p/sunlu-petg-filament-grey-1.75mm-1kg) | read, not in stock |
+
+## Addendum: pen carriage, corner bridges, cable routing
+
+These positions came from CAD steps after the first price research. Only pos 30 is a read price (same article as pos 5). The rest is estimated.
+
+| Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
+|---|---|---|---|---|---|---|---|---|
+| 26 | Drag chain | 7 × 7 mm, bending radius 18 mm, 1 m (X approx. 0.29 m, Y approx. 0.25 m) | 1 | | 6.00 | 6.00 | | estimated |
+| 27 | Aluminium angle | 20 × 20 × 2 mm, 250 mm | 1 | | 3.00 | 3.00 | | estimated |
+| 28 | Small parts carriage/chains | Steel pin Ø 3 × 45 (2, shorten to 43 mm; 43 is not a standard length), M2 × 8 (2), M2 × 10 + nut (4), M3 flat head × 6/× 8 (12), M3 × 8/10/12 (14), M4 × 16 (1) | 1 | | 6.00 | 6.00 | | estimated |
+| 29 | Cap head screws DIN 912 M5 × 25, M5 × 35, spacer sleeve, washer 1.5 mm | Corner bridges | 1 | | 1.00 | 1.00 | | estimated |
+| 30 | Hammer nut M5, slot 6 | Gantry brackets 4, endstop Y 2, aluminium angle 3, chain mount Y 2, Yukon mount 2, cable clips 10 (frame brackets: included in the set, pos 33) | 23 | RB | 0.20 | 4.60 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
+
+## Totals per shop
+
+Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payment](https://www.roboter-bausatz.de/c/information/versand-und-zahlung/)). AV: shipping within Germany "from €6.95" (GLS/DHL, configurator page; surcharge for length 460/500 mm not shown). BB: flat rate not found, "free from €200"; €4.90 assumed (estimated). PI: the [shipping page](https://shop.pimoroni.com/en-eu/pages/shipping-information) lists DHL Express, UPS Saver and UPS Standard for Germany, price "calculated at checkout"; €10.00 assumed (estimated). Last order date before Christmas according to the shop: 16 December for the EU. BO: "free shipping by DHL parcel from €50 goods value (Germany only)" ([shipping](https://shop.bohrers.de/info/Versand-und-Zahlungsbedingungen.html), page dated 2018).
+
+| Shop | Goods read € | Goods estimated € | Shipping € | Sum € |
+|---|---|---|---|---|
+| roboter-bausatz.de (pos 5-10, 13-15, 18-20, 25, 30, 34, 36, 37) | 140.27 | 0.00 | 0.00 (goods value over €99) | 140.27 |
+| shop.bohrers.de (pos 3, 4) | 73.00 | 0.00 | 0.00 (goods value over €50) | 73.00 |
+| alu-verkauf.de (pos 1, 2, 33) | 24.68 | 0.00 | 6.95 (read, "from") | 31.63 |
+| berrybase.de (pos 22, 38) | 2.78 | 0.00 | 4.90 (estimated) | 7.68 |
+| shop.pimoroni.com (pos 11, 12, 16, 31, 32) | 86.51 | 0.00 | 10.00 (estimated) | 96.51 |
+| no shop (pos 21, 23, 24, 26-29, 39-42) | 0.00 | 41.00 | 0.00 | 41.00 |
+| **Total** | **327.24** | **41.00** | **6.95 read + 14.90 estimated** | **390.09** |
+
+Split of the total: read 327.24 + 6.95 shipping = €334.19; estimated 41.00 + 14.90 = €55.90. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
+
+The list comes to approx. €390, about €90 over the budget of €300.
+
+## Possible savings
+
+- **Controller:** the cheaper MKS DLC32 / FluidNC variant was dropped, see [ADR 0010](adr/0010-dlc32-fluidnc.md) and [ADR 0011](adr/0011-pimoroni-yukon.md).
+- **Endstop inputs (pos 31):** Proto Module for €4.70 ([PI](https://shop.pimoroni.com/en-eu/products/proto-module-for-yukon)) instead of Quad Servo Direct for €5.89. This needs soldering and setting the pull-ups yourself. Saves €1.19.
+- **Rails (pos 3, 4):** now €73 at Bohrers instead of €103.07 at RB. Three customer reviews there (2019/20) complain about rough running; test-run the carriage on the rail after unpacking. AliExpress prices could not be read (no product page reachable by tool), so there are no figures. For clone rails from there, plan 4-8 weeks delivery time. See [ADR 0005](adr/0005-mgn12h-rails-bohrers.md).
+- **Servo MG90S (pos 14):** €10.95 at RB; at AliExpress/eBay typically much less (not read).
+- **Motors:** BerryBase lists 17HS4417L20P1-X2 for €12.90 ([BB](https://www.berrybase.de/en/act-motor-nema17-stepper-motor-17hs4417l20p1-x2-1.80-step-angle-0.4-nm-holding-torque-1.7a)), stock "1 piece"; buying there saves no shipping, saving only approx. €3.80 for both.
+- **PETG:** if filament is already available, pos 25 (€12.95) is not needed.
+- **Screw assortment (pos 20, €15.35):** for a small need, single parts from a hardware store or a screw dealer may be cheaper (not checked).
+- **Bundling:** a total RB order over €99 saves the flat rate; the BB order (€10.40 incl. shipping) is only worth it if the M5 inserts cannot be had elsewhere.
+
+## Printed parts
+
+No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg). Files: [chain-mount-y](../print/chain-mount-y.stl), [corner-bridge-left](../print/corner-bridge-left.stl), [corner-bridge-right](../print/corner-bridge-right.stl), [endstop-holder-x](../print/endstop-holder-x.stl), [endstop-holder-y](../print/endstop-holder-y.stl), [gantry-bracket-left](../print/gantry-bracket-left.stl), [gantry-bracket-right](../print/gantry-bracket-right.stl), [gantry-plate-left](../print/gantry-plate-left.stl), [gantry-plate-right](../print/gantry-plate-right.stl), [idler-block-left](../print/idler-block-left.stl), [idler-block-right](../print/idler-block-right.stl), [motor-mount-left](../print/motor-mount-left.stl), [motor-mount-right](../print/motor-mount-right.stl), [pen-carriage](../print/pen-carriage.stl), [pen-holder](../print/pen-holder.stl), [yukon-mount](../print/yukon-mount.stl). What each part does: [design.md](design.md).

@@ -1,0 +1,66 @@
+# Verification
+
+State: 2026-12-10. All checks were done in the CAD model or in the PC simulation. Nothing was measured on real hardware, because nothing is built.
+
+Current front travel limit: `gy` = 75 (four standard aluminium corner brackets, [ADR 0016](./adr/0016-standard-corner-brackets.md)).
+
+## What was checked
+
+| Check | Result |
+|---|---|
+| Interference grid over the whole travel (below) | Only the intended endstop contacts. One collision at `gy` 75 / `cx` -219, avoided by homing Y first ([ADR 0017](./adr/0017-homing-y-before-x.md)). |
+| All 16 STL files against the model bodies | Volume difference < 0.01 %, identical bounding boxes |
+| Firmware simulation on the PC (homing, CoreXY, test square, travel limits) | Passes |
+| Pen lift with springs | No interference at `servo` = -5° and +20° |
+| Clearance figures | See below |
+
+## Interference grid
+
+Whole model with corner bridges, drag-chain envelopes, C-shaped gantry plates and the four frame brackets.
+
+| Axis | Values |
+|---|---|
+| `gy` | 75, 150, 230, 320, 404, 407 |
+| `cx` | -219, -215, -100, 0, 100, 215 |
+
+In addition, the four corners of the travel area with `servo` = +20°.
+
+Result:
+
+- Intended contacts of the endstops only: Y at `gy` = 407, X at `cx` = -219.
+- One collision at `gy` = 75 and `cx` = -219: the pen hits the frame bracket. This is an overrun over the X switch at the front left. It does not occur in operation because homing moves Y first, to the rear, and only then X to the left ([ADR 0017](./adr/0017-homing-y-before-x.md)).
+
+## Other checks
+
+- Pen lift with springs at `servo` = -5° and +20°: no overlaps.
+- Yukon mount at `gy` = 407 and `cx` = ±215: no overlaps.
+- Profiles with four slots and the inserted Yukon model, screws and slot nuts, and gantry plates with tongue: no overlaps in the centre position, in the corner positions and at the X stops (`cx` = ±219), and with `servo` = +20°. The parts inside the GrabCAD Yukon model overlap each other. That is how the downloaded model is made.
+- Idler blocks with foot and feather key at `cx` = ±215.
+- After the change to four frame brackets, checked again in the centre position, at `gy` = 75 with `cx` = -215 and 214, at `gy` = 407 with `cx` = 219, and at `gy` = 75 / `cx` = -215 with `servo` = +20°: no overlaps except the Y endstop contact.
+
+## STL files against the model
+
+All 16 STL files in [`print/`](../print/) match the model bodies in volume and position (volume difference < 0.01 %, identical bounding boxes).
+
+## Clearances
+
+| Item | Figure |
+|---|---|
+| Front travel limit | `gy` = 75. At `gy` = 65 the Ø 10 pen would hit the front bracket. |
+| Pen Ø 12 | needs `gy` ≥ approx. 74 by calculation, for the assumed bracket shape |
+| Sheet (from y = 45) | does not touch the brackets |
+| Motor A shaft (24 mm long) to belt B | only approx. 1 mm by calculation |
+| Gantry plate: web to roller | approx. 1.6 mm |
+| Gantry plate: web to belt | 1.3 mm (left), 2.3 mm (right) |
+| X endstop: switch to roller stop | triggers at `cx` approx. -216, carriage hits the gantry roller from `cx` approx. -219 (approx. 3 mm overtravel) |
+| Y endstop: switch to rail end | triggers at `gy` approx. 404, rail end at `gy` approx. 407 |
+| X rail length | at least approx. 484 mm (carriage reaches x = ±241.7 at `cx` = ±219) |
+| Pen carriage under spring load | pin hangs 2.3 mm free below the top edge of the slot with the pen down |
+| Slot nuts of the gantry plates | 0.5 mm apart, valid for slot nuts up to 10 mm long |
+
+## Limits of these checks
+
+- The interference check finds only volumes that penetrate each other. It does not find tight gaps, stiffness problems or tolerances.
+- Slot nuts are modelled as simplified boxes, and the drag chains as envelope boxes, not as real chain models.
+- Dimensions of the frame brackets (S206WS20A), servo and horn, and rollers are assumed, not measured. See [open-issues.md](./open-issues.md).
+- The firmware is verified in simulation only.
