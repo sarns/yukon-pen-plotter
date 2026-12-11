@@ -6,7 +6,7 @@ Shop codes: **RB** = roboter-bausatz.de, **AV** = alu-verkauf.de, **BB** = berry
 
 Note "not in stock": the price was read, but the page showed "no longer available". Look for a replacement. The price is then only a guide.
 
-Position numbers are kept stable. Positions 17 and 35 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
+Position numbers are kept stable. Positions 17, 35 and 39 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
 
 The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P11 (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
 
@@ -50,7 +50,6 @@ Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [AD
 | 36 | Dupont cable female-female 10 cm, 40 pieces (RBS10525) | Switches at the Direct module, servo at the Regulated module | 1 | RB | 1.60 | 1.60 | [RB](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | read |
 | 37 | Heat-shrink tubing assortment 8 × 1 m (RBS12223) | Solder joints | 1 | RB | 2.59 | 2.59 | [RB](https://www.roboter-bausatz.de/p/8x-1m-schrumpfschlauch-sortiment-2mm-12mm) | read |
 | 38 | Cable ties 200 × 2.5 mm, 100 pieces | Gantry, strain relief | 1 | BB | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
-| 39 | DC socket 5.5 × 2.1 with cable (female) | Power supply to the XT30 lead, hanging free | 1 | | 1.50 | 1.50 | | estimated |
 | 40 | Wire end ferrules 0.25 mm², assortment | Motor terminals | 1 | | 3.00 | 3.00 | | estimated |
 | 41 | Compression spring, wire 0.3, outer Ø 4, length 18 mm | Contact pressure of the pen holder, 2 + spare (or an assortment) | 1 | | 2.00 | 2.00 | | estimated |
 | 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Yukon mount, cable clips | 1 | | 3.00 | 3.00 | | estimated |
@@ -58,7 +57,7 @@ Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [AD
 
 Controller: see [ADR 0004](adr/0004-pimoroni-yukon.md) and [ADR 0013](adr/0013-yukon-slot-assignment.md). Switches: see [ADR 0019](adr/0019-kw4-endstop-switch.md). Frame brackets: see [ADR 0017](adr/0017-standard-corner-brackets.md). Soldered servo cable: see [ADR 0022](adr/0022-soldered-servo-cable.md).
 
-Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly pos 16) are no longer needed: motors go to screw terminals, servo and switches to pin headers. Pos 16 and 31 are two variants of the same product page; the part number PIM696 appeared there only for Regulated. The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0022](adr/0022-soldered-servo-cable.md)).
+Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly pos 16) are no longer needed: motors go to screw terminals, servo and switches to pin headers. Pos 16 and 31 are two variants of the same product page; the part number PIM696 appeared there only for Regulated. The DC socket (formerly pos 39) is dropped: the power supply lead is soldered straight to the XT30 lead (see [ADR 0023](adr/0023-yukon-mount-no-dc-jack.md)). The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0022](adr/0022-soldered-servo-cable.md)).
 
 ## Fastening
 
@@ -103,12 +102,12 @@ Shipping: RB €4.45 flat rate below €99, free from €99 ([shipping and payme
 | alu-verkauf.de (pos 1, 2, 33) | 24.68 | 0.00 | 6.95 (read, "from") | 31.63 |
 | berrybase.de (pos 22, 38) | 2.78 | 0.00 | 4.90 (estimated) | 7.68 |
 | shop.pimoroni.com (pos 11, 12, 16, 31, 32) | 86.51 | 0.00 | 10.00 (estimated) | 96.51 |
-| no shop (pos 21, 23, 24, 26-29, 39-42) | 0.00 | 41.00 | 0.00 | 41.00 |
-| **Total** | **327.24** | **41.00** | **6.95 read + 14.90 estimated** | **390.09** |
+| no shop (pos 21, 23, 24, 26-29, 40-42) | 0.00 | 39.50 | 0.00 | 39.50 |
+| **Total** | **327.24** | **39.50** | **6.95 read + 14.90 estimated** | **388.59** |
 
-Split of the total: read 327.24 + 6.95 shipping = €334.19; estimated 41.00 + 14.90 = €55.90. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
+Split of the total: read 327.24 + 6.95 shipping = €334.19; estimated 39.50 + 14.90 = €54.40. Of the read part, €12.95 (pos 25) is a read price for an article that is currently not in stock.
 
-The list comes to approx. €390, about €90 over the budget of €300.
+The list comes to approx. €389, about €89 over the budget of €300.
 
 ## Possible savings
 

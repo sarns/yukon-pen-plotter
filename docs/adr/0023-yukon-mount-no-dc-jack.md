@@ -19,6 +19,10 @@ Mount geometry:
 
 Before plugging in, measure the polarity. The centre pin of a 5.5 × 2.1 plug is usually positive. Check it on the supply plug with a multimeter.
 
+## Update 2026-12-11
+
+The free-hanging DC coupler is dropped as well. The DC plug of the power supply is cut off and its lead is soldered straight to the XT30 lead. Measure the polarity before cutting. The BOM position (formerly pos 39) is removed.
+
 ## Alternatives considered
 
 - Panel DC jack with screw terminal in a holder on the mount. A holder existed briefly and was removed. The reason is not documented at the time.

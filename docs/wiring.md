@@ -7,7 +7,7 @@ Related: slot assignment in [ADR 0013](adr/0013-yukon-slot-assignment.md), drag 
 ## Assumptions
 
 - **Yukon:** `yukon-mount` behind the rear profile, x -110…-10, y 458.5…541, board at z = 16. Which side the module connectors face is not checked. For this, each cable includes a **Yukon zone of 100 mm** from the profile edge (path to the terminal, service length for pulling out the modules).
-- **Power supply:** no fixed socket. A DC socket with cable hangs free behind the Yukon mount.
+- **Power supply:** no socket. The DC plug of the power supply is cut off and its lead is soldered straight to the XT30 lead behind the Yukon mount.
 - **Motor mounts:** they occupy the back of the rear profile at x < -205 and x > 205 (6 mm flange wall, y 460…466, down to the table, two triangular ribs). Below the motors (bottom edge z = 11 or 16) it is free; the ribs reach down only to y ≈ 472.
 - **Frame:** side profiles run the full length (y 0…460). The back of the rear profile is at y = 460, slot centre z = 10. A 2020 profile has exactly one slot per side. The underside rests on the table and is not usable.
 - **Cable diameter:** silicone wire 24 AWG (0.2 mm²), outer Ø approx. 1.4 mm (typically 1.2 to 1.6 mm, not checked).
@@ -23,7 +23,7 @@ Related: slot assignment in [ADR 0013](adr/0013-yukon-slot-assignment.md), drag 
 | Servo MG90S | Carriage (solder joint at the X chain end) | Yukon slot 3, output 1 | X chain 340 + gantry to the left 275 + transition 40 + Y chain 295 + bracket to slot 30 + left slot 253 + back side 190 + Yukon zone 100 = 1523 | 1675, **cut to 1.7 m** | 3 × 24 AWG | Carriage: soldered to the servo cable; Yukon: 3 Dupont sockets on the 3-pin header |
 | Endstop X | Switch on the gantry, left | Yukon slot 5, connector 1 | Switch to Y chain end 60 + Y chain 295 + 30 + left slot 253 + back side 190 + Yukon zone 100 = 928 | 1021, **cut to 1.05 m** | 2 × 24 AWG, twisted | Switch: soldered; Yukon: 2 Dupont sockets (signal, GND) |
 | Endstop Y | Switch on the rear profile (x -225…-205) | Yukon slot 5, connector 3 | Switch to slot 46 + service length 30 + back side x -215 to -60: 155 + Yukon zone 100 = 331 | 364, **cut to 400 mm** | 2 × 24 AWG, twisted | as X |
-| 12 V | Power supply, DC socket, Yukon | Yukon XT30 | Power supply cable approx. 1.5 m (pos 13, per the page) to the socket; socket to Yukon approx. 100 + 50 reserve | **at least 150 mm** XT30 lead | XT30 with leads (pos 32), length not checked | Socket: soldered; Yukon: XT30 |
+| 12 V | Power supply, Yukon | Yukon XT30 | Power supply cable approx. 1.5 m (pos 13, per the page) to the solder joint; joint to Yukon approx. 100 + 50 reserve | **at least 150 mm** XT30 lead | XT30 with leads (pos 32), length not checked | Power supply lead: soldered; Yukon: XT30 |
 
 Motor cable according to the shop page (BOM pos 6): 4 leads, black A+, green A-, red B+, blue B-. **Cable length, connector type and cross-section are not stated** (the page refers to a datasheet). The BOM says "open cable ends"; that is not on the page. Therefore each motor is extended with its own lead up to the terminals. If the motor comes with a plug, the plug is cut off or the extension gets the matching mate. If the motor cable is longer than motor-to-first-clip, it is shortened there, not coiled. The joint is soldered and insulated with heat-shrink tubing. It sits at the motor clip and does not move.
 
@@ -63,7 +63,7 @@ Terms: **signal bundle** = servo (3 cores), endstop X (2), endstop Y (2). **Moto
 
 ### 2.5 Power
 
-17. The power supply (12 V / 3 A, cable approx. 1.5 m) plugs into a DC socket with cable. Solder its leads to the leads of the XT30 cable and insulate with heat-shrink tubing. Secure the lead with a cable tie through a slot in the base of the Yukon mount as strain relief. **Check the polarity:** on 5.5 × 2.1 the centre pin is usually plus; check at the power supply plug and with a multimeter.
+17. Cut the DC plug off the power supply lead (12 V / 3 A, cable approx. 1.5 m). **Find the polarity first:** with the supply plugged in, measure which core is plus with a multimeter (on 5.5 × 2.1 the centre pin is usually plus). Solder the cores to the leads of the XT30 cable and insulate with heat-shrink tubing. Secure the lead with a cable tie through a slot in the base of the Yukon mount as strain relief.
 18. Plug the XT30 connector into the Yukon socket (reverse-polarity protected).
 
 ## 3. Chain fill
@@ -139,7 +139,7 @@ Servo and X switch: carriage, X chain, gantry to the left, Y chain, left slot, b
 
 ## 7. Material for the BOM
 
-**Replaces pos 17** (wire, heat-shrink tubing, cable ties, motor cable extension, Dupont sockets, DC panel socket). Line 17 is dropped; the following positions take its place. The items are included in [bom.md](bom.md) (pos 34, 36-40, and the clip hammer nuts and M5 × 10 screws inside pos 30 and 42). The table below is the cabling-only view with its own sums.
+**Replaces pos 17** (wire, heat-shrink tubing, cable ties, motor cable extension, Dupont sockets; the DC panel socket is dropped). Line 17 is dropped; the following positions take its place. The items are included in [bom.md](bom.md) (pos 34, 36-38, 40, and the clip hammer nuts and M5 × 10 screws inside pos 30 and 42). The table below is the cabling-only view with its own sums.
 
 | Part | Specification | Qty | Price € | Sum € | Shop link | Status |
 |---|---|---|---|---|---|---|
@@ -147,14 +147,13 @@ Servo and X switch: carriage, X chain, gantry to the left, Y chain, left slot, b
 | 40 pin Dupont cable female-female 10 cm (RBS10525) | 7 sockets at the Yukon: switches (signal, GND each for X and Y) and servo (3), cut through | 1 | 1.60 | 1.60 | [RB](https://www.roboter-bausatz.de/p/40-pin-jumper-kabel-buchse-buchse-10-cm) | read |
 | Heat-shrink tubing assortment 8 × 1 m, 2 to 12 mm (RBS12223) | Solder joints, motor extension, servo | 1 | 2.59 | 2.59 | [RB](https://www.roboter-bausatz.de/p/8x-1m-schrumpfschlauch-sortiment-2mm-12mm) | read |
 | Cable ties 200 × 2.5 mm, clear, 100 pieces | Gantry, strain relief, Yukon | 1 | 1.10 | 1.10 | [BB](https://www.berrybase.de/en/kabelbinder-uv-bestaendig-nylon-100-stueck/color-clear/masse-200x2-5mm) | read |
-| DC socket 5.5 × 2.1 mm with cable (female) | Power supply to the XT30 lead, without holder | 1 | 1.50 | 1.50 | | estimated |
 | Hammer nut M5, slot 6 | Cable clips (8 + 2 spare) | 10 | 0.20 | 2.00 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 | Screw M5 × 10 | Cable clips; pos 20 has no spare | 10 | approx. 0.11 | 1.10 | | estimated |
 | Wire end ferrules 0.25 mm², assortment | Screw terminals on the motor module | 1 | 3.00 | 3.00 | | estimated |
 | Cable clip slot 6 (two tracks) | **Printed part**, not yet modelled, leftover PETG | 10 | 0 | 0 | | |
-| **Sum** | | | | **22.57** | | read 16.97 + estimated 5.60 |
+| **Sum** | | | | **21.07** | | read 16.97 + estimated 4.10 |
 
-Compared with the flat estimate for pos 17 (€9.00 estimated), the list rises by approx. €14; the total is in [bom.md](bom.md). Shipping does not change: RB is over €99, and BB is ordered anyway.
+Compared with the flat estimate for pos 17 (€9.00 estimated), the list rises by approx. €12; the total is in [bom.md](bom.md). Shipping does not change: RB is over €99, and BB is ordered anyway.
 
 Not in the sum:
 - **Drag chain pos 26:** [RB 7 × 7 mm, 1 m](https://www.roboter-bausatz.de/p/1-meter-schleppkette-zur-kabelfuehrung-7x7mm) is listed today at €5.49 ("from"); the BOM uses €6.00 estimated. The bending radius is **not stated** there, so R 18 is unchecked.
@@ -170,7 +169,7 @@ Not in the sum:
 4. **Cable clip and cable exit:** the slot-6 cable clip (two tracks, M5), the cable exit on `chain-mount-y` and an eyelet on `endstop-holder-y` are missing in the CAD model (the Yukon mount has cable tie slots). Whether commercial cable clips for slot 6 fit was not checked.
 5. **Metre goods:** whether "quantity 2" of the 1 m silicone wires is delivered as a continuous 2 m is not stated on the page. Otherwise there is no continuous piece for the servo (1.7 m) and switch X (1.05 m). Then use a 3-core metre cable, e.g. [connection cable 3 pin 22 AWG, 1 m (RBS15810)](https://www.roboter-bausatz.de/c/kabel/aderleitungen/), €0.79 (read), or ask the shop. Its flexibility for the chain is not checked.
 6. **Pin order** on the Direct and Regulated modules (signal / V+ / GND): check the print before the first plug-in.
-7. **DC socket:** measure the polarity before connecting the Yukon.
+7. **Power supply lead:** measure the polarity before cutting off the plug and before connecting the Yukon.
 8. **Wire colours:** the wire exists only in black + red. The two motor pairs and the three servo cores must be marked with heat-shrink rings or stickers.
 9. **Servo reserve:** if the servo twitches, add an electrolytic capacitor at the servo (section 4).
 10. The lengths in the overview are plan values. Before cutting, lay the chain stretched and in the end position and measure with a string.

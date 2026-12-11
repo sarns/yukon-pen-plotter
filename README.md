@@ -22,7 +22,7 @@ A DIY A3 pen plotter. It uses a CoreXY belt drive, a 2020 aluminium extrusion fr
 | Controller | Pimoroni Yukon (RP2040, MicroPython), 2 DRV8424P stepper modules, servo module, input module |
 | Homing | 2 endstops (X left, Y rear) |
 | Printed parts | 16 parts, own printer with bed of 220 mm or more |
-| Cost | approx. €390 including shipping, of which approx. €56 is estimated; about €90 over the €300 budget |
+| Cost | approx. €389 including shipping, of which approx. €54 is estimated; about €89 over the €300 budget |
 
 ## Repository layout
 

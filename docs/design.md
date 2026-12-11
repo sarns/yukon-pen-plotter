@@ -110,7 +110,7 @@ Controller: [Pimoroni Yukon](https://shop.pimoroni.com/en-eu/products/yukon) wit
 | 4, 6 | free | |
 
 - **Slots:** steppers run on the PWM hardware. Slots 1 and 5 share PWM channels, and so do 2 and 6. So the motor modules go in 1 and 2 ([ADR 0013](./adr/0013-yukon-slot-assignment.md)).
-- **Power:** power supply 12 V / 3 A to the Yukon (allowed 5 to 17 V). A DC socket 5.5 × 2.1 with cable is soldered to the XT30 lead. A cable tie on the Yukon mount serves as strain relief. There is no fixed panel socket ([ADR 0023](./adr/0023-yukon-mount-no-dc-jack.md)). One module delivers 1.6 A continuous per coil, the motors are rated 1.7 A. The current limit is set to 1.14 A.
+- **Power:** power supply 12 V / 3 A to the Yukon (allowed 5 to 17 V). The DC plug of the power supply is cut off and its lead is soldered to the XT30 lead. A cable tie on the Yukon mount serves as strain relief. There is no socket ([ADR 0023](./adr/0023-yukon-mount-no-dc-jack.md)). One module delivers 1.6 A continuous per coil, the motors are rated 1.7 A. The current limit is set to 1.14 A.
 - **Endstops:** connect only signal and GND on the Direct module. The middle pin carries the 12 V of the power supply.
 - **Operation:** button B runs homing, button A draws the file `drawing.gcode` from the Yukon, BOOT stops. From the PC, `firmware/tools/send.py` sends a G-code file line by line.
 - **Limits:** no look-ahead over several lines (each line starts and ends at 20 mm/s, straight runs up to 40 mm/s), 0.025 mm resolution, step pulses come from MicroPython timers. This should do for a pen plotter, but it is not tested.

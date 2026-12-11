@@ -47,6 +47,6 @@ State: 2026-12-10. Nothing is built. Every item below is open.
 ## BOM and ordering
 
 - [ ] Small parts from the last two CAD steps (BOM pos 26–30) are estimated only.
-- [ ] Total cost approx. €390, of which approx. €56 is estimated, about €90 over budget ([bom.md](./bom.md)). Pimoroni shipping from the UK is only visible at checkout (€10 assumed).
+- [ ] Total cost approx. €389, of which approx. €54 is estimated, about €89 over budget ([bom.md](./bom.md)). Pimoroni shipping from the UK is only visible at checkout (€10 assumed).
 - [ ] The X rail must be at least approx. 484 mm long. A 450 mm rail is too short. The 500 mm rail is no longer available at roboter-bausatz.de, hence shop.bohrers.de.
 - [ ] Nothing has been ordered, printed or built.
