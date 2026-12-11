@@ -8,6 +8,10 @@ Note "not in stock": the price was read, but the page showed "no longer availabl
 
 Position numbers are kept stable. Positions 17 and 35 are unused. Positions are listed by group, not strictly in numeric order. For the reasoning behind parts and screw lengths see [design.md](design.md) and the [ADRs](adr/README.md). Wiring details and cable lengths are in [wiring.md](wiring.md).
 
+The exploded view below labels the parts with these position numbers; printed parts are labelled P1–P11 (see [Printed parts](#printed-parts)). A3 PDF: [exploded-overview.pdf](exploded-overview.pdf).
+
+![Exploded view with BOM positions](images/exploded-overview.png)
+
 ## Mechanics
 
 | Pos | Part | Specification | Qty | Shop | Price € | Sum € | Source | Status |
@@ -119,4 +123,19 @@ The list comes to approx. €390, about €90 over the budget of €300.
 
 ## Printed parts
 
-No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg). Files: [chain-mount-y](../print/chain-mount-y.stl), [corner-bridge-left](../print/corner-bridge-left.stl), [corner-bridge-right](../print/corner-bridge-right.stl), [endstop-holder-x](../print/endstop-holder-x.stl), [endstop-holder-y](../print/endstop-holder-y.stl), [gantry-bracket-left](../print/gantry-bracket-left.stl), [gantry-bracket-right](../print/gantry-bracket-right.stl), [gantry-plate-left](../print/gantry-plate-left.stl), [gantry-plate-right](../print/gantry-plate-right.stl), [idler-block-left](../print/idler-block-left.stl), [idler-block-right](../print/idler-block-right.stl), [motor-mount-left](../print/motor-mount-left.stl), [motor-mount-right](../print/motor-mount-right.stl), [pen-carriage](../print/pen-carriage.stl), [pen-holder](../print/pen-holder.stl), [yukon-mount](../print/yukon-mount.stl). What each part does: [design.md](design.md).
+No purchase needed. The 16 parts are printed in PETG from pos 25 (approx. 0.5 kg). What each part does: [design.md](design.md). The label column is the one used in the [exploded view](#bill-of-materials).
+
+| Label | Files |
+|---|---|
+| P1 | [pen-carriage](../print/pen-carriage.stl) |
+| P2 | [pen-holder](../print/pen-holder.stl) |
+| P3 | [gantry-bracket-left](../print/gantry-bracket-left.stl), [gantry-bracket-right](../print/gantry-bracket-right.stl) |
+| P4 | [gantry-plate-left](../print/gantry-plate-left.stl), [gantry-plate-right](../print/gantry-plate-right.stl) |
+| P5 | [motor-mount-left](../print/motor-mount-left.stl), [motor-mount-right](../print/motor-mount-right.stl) |
+| P6 | [idler-block-left](../print/idler-block-left.stl), [idler-block-right](../print/idler-block-right.stl) |
+| P7 | [corner-bridge-left](../print/corner-bridge-left.stl), [corner-bridge-right](../print/corner-bridge-right.stl) |
+| P8 | [endstop-holder-x](../print/endstop-holder-x.stl) |
+| P9 | [endstop-holder-y](../print/endstop-holder-y.stl) |
+| P10 | [chain-mount-y](../print/chain-mount-y.stl) |
+| P11 | [yukon-mount](../print/yukon-mount.stl) |
+

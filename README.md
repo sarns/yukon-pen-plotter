@@ -43,6 +43,7 @@ firmware/examples/     test-square.gcode
 
 - [Mechanical design](docs/design.md): frame, belts, pen carriage, electronics placement, printed parts, fasteners
 - [Bill of materials](docs/bom.md): quantities, shops, prices
+- [Exploded view](docs/exploded-overview.pdf): A3 drawing, labelled with BOM positions
 - [Wiring](docs/wiring.md): connections, cable lengths, pin assignment
 - [Verification](docs/verification.md): what was checked in CAD
 - [Open issues](docs/open-issues.md): open points and known risks
