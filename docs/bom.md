@@ -18,7 +18,7 @@ Position numbers are kept stable. Positions 17 and 35 are unused. Positions are 
 | 4 | Linear guide MGN12H 500 mm | Rail + 1 carriage; as pos 3, at least approx. 484 mm needed (stock: 14 pieces) | 1 | BO | 27.00 | 27.00 | [BO](https://shop.bohrers.de/linearfuehrung-400mm-mgn12h-556.html) | read |
 | 5 | Hammer nut M5, slot 6 (motor mounts, idler blocks, 2 each) | Can be turned into the slot afterwards; the €0.20 tier from 10 pieces applies together with pos 30 (29 pieces) | 6 | RB | 0.20 | 1.20 | [RB](https://www.roboter-bausatz.de/p/m5-hammermutter-t-schlitz-nut-6) | read |
 
-Rails: see [ADR 0005](adr/0005-mgn12h-rails-bohrers.md). Hammer nuts: see [ADR 0019](adr/0019-hammer-nuts.md).
+Rails: see [ADR 0003](adr/0003-belt-drive-linear-rails.md). Hammer nuts: see [ADR 0020](adr/0020-hammer-nuts.md).
 
 ## Drive
 
@@ -52,9 +52,9 @@ Rails: see [ADR 0005](adr/0005-mgn12h-rails-bohrers.md). Hammer nuts: see [ADR 0
 | 42 | Screws M2.5 × 8 self-tapping (4), M5 × 10 (12) | Yukon mount, cable clips | 1 | | 3.00 | 3.00 | | estimated |
 | 33 | Bracket 20 × 20 slot 6 (S206WS20A) | All four inner frame corners; according to the product image 2 screws and 2 hammer nuts per set, dimensions not stated; M5 × 30 from pos 20 | 4 | AV | 2.20 | 8.80 | [AV](https://alu-verkauf.de/en/products/s206ws20a) | read |
 
-Controller: see [ADR 0011](adr/0011-pimoroni-yukon.md) and [ADR 0012](adr/0012-yukon-slot-assignment.md). Switches: see [ADR 0018](adr/0018-kw4-endstop-switch.md). Frame brackets: see [ADR 0016](adr/0016-standard-corner-brackets.md). Soldered servo cable: see [ADR 0021](adr/0021-soldered-servo-cable.md).
+Controller: see [ADR 0004](adr/0004-pimoroni-yukon.md) and [ADR 0013](adr/0013-yukon-slot-assignment.md). Switches: see [ADR 0019](adr/0019-kw4-endstop-switch.md). Frame brackets: see [ADR 0017](adr/0017-standard-corner-brackets.md). Soldered servo cable: see [ADR 0022](adr/0022-soldered-servo-cable.md).
 
-Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly pos 16) are no longer needed: motors go to screw terminals, servo and switches to pin headers. Pos 16 and 31 are two variants of the same product page; the part number PIM696 appeared there only for Regulated. The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0021](adr/0021-soldered-servo-cable.md)).
+Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly pos 16) are no longer needed: motors go to screw terminals, servo and switches to pin headers. Pos 16 and 31 are two variants of the same product page; the part number PIM696 appeared there only for Regulated. The RC servo extension (formerly pos 35) is no longer available; the servo cable is soldered to the wire from pos 34 instead (see [ADR 0022](adr/0022-soldered-servo-cable.md)).
 
 ## Fastening
 
@@ -68,7 +68,7 @@ Pos 11, 12, 16, 31 and 32 are the Yukon electronics. The JST-XH cables (formerly
 | 23 | Threaded insert M3 brass (Bossard BN1052, 5.8 mm) | €0.13 read, but out of stock; alternative: RB assortment 200 pieces €10.61 | 1 | | 2.00 | 2.00 | [BB](https://www.berrybase.de/en/bossard-bn1052-gewindeeinsatz-messing-m3-laenge-5-8mm) | estimated |
 | 24 | Washers 1 mm / 1.5 mm, spacer sleeves 8/5.3 × 12.5 | Corner rollers, gantry rollers (4 + 4 + 4) | 1 | | 5.00 | 5.00 | | estimated |
 
-Screw lengths and why pos 20 does not cover them: see [ADR 0020](adr/0020-din912-screw-lengths.md).
+Screw lengths and why pos 20 does not cover them: see [ADR 0021](adr/0021-din912-screw-lengths.md).
 
 ## Consumables
 
@@ -108,9 +108,9 @@ The list comes to approx. €390, about €90 over the budget of €300.
 
 ## Possible savings
 
-- **Controller:** the cheaper MKS DLC32 / FluidNC variant was dropped, see [ADR 0010](adr/0010-dlc32-fluidnc.md) and [ADR 0011](adr/0011-pimoroni-yukon.md).
+- **Controller:** an MKS DLC32 with FluidNC would be cheaper, see [ADR 0004](adr/0004-pimoroni-yukon.md).
 - **Endstop inputs (pos 31):** Proto Module for €4.70 ([PI](https://shop.pimoroni.com/en-eu/products/proto-module-for-yukon)) instead of Quad Servo Direct for €5.89. This needs soldering and setting the pull-ups yourself. Saves €1.19.
-- **Rails (pos 3, 4):** now €73 at Bohrers instead of €103.07 at RB. Three customer reviews there (2019/20) complain about rough running; test-run the carriage on the rail after unpacking. AliExpress prices could not be read (no product page reachable by tool), so there are no figures. For clone rails from there, plan 4-8 weeks delivery time. See [ADR 0005](adr/0005-mgn12h-rails-bohrers.md).
+- **Rails (pos 3, 4):** now €73 at Bohrers instead of €103.07 at RB. Three customer reviews there (2019/20) complain about rough running; test-run the carriage on the rail after unpacking. AliExpress prices could not be read (no product page reachable by tool), so there are no figures. For clone rails from there, plan 4-8 weeks delivery time.
 - **Servo MG90S (pos 14):** €10.95 at RB; at AliExpress/eBay typically much less (not read).
 - **Motors:** BerryBase lists 17HS4417L20P1-X2 for €12.90 ([BB](https://www.berrybase.de/en/act-motor-nema17-stepper-motor-17hs4417l20p1-x2-1.80-step-angle-0.4-nm-holding-torque-1.7a)), stock "1 piece"; buying there saves no shipping, saving only approx. €3.80 for both.
 - **PETG:** if filament is already available, pos 25 (€12.95) is not needed.

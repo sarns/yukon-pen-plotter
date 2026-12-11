@@ -2,13 +2,13 @@
 
 State: 2026-12-10. All checks were done in the CAD model or in the PC simulation. Nothing was measured on real hardware, because nothing is built.
 
-Current front travel limit: `gy` = 75 (four standard aluminium corner brackets, [ADR 0016](./adr/0016-standard-corner-brackets.md)).
+Current front travel limit: `gy` = 75 (four standard aluminium corner brackets, [ADR 0017](./adr/0017-standard-corner-brackets.md)).
 
 ## What was checked
 
 | Check | Result |
 |---|---|
-| Interference grid over the whole travel (below) | Only the intended endstop contacts. One collision at `gy` 75 / `cx` -219, avoided by homing Y first ([ADR 0017](./adr/0017-homing-y-before-x.md)). |
+| Interference grid over the whole travel (below) | Only the intended endstop contacts. One collision at `gy` 75 / `cx` -219, avoided by homing Y first ([ADR 0018](./adr/0018-homing-y-before-x.md)). |
 | All 16 STL files against the model bodies | Volume difference < 0.01 %, identical bounding boxes |
 | Firmware simulation on the PC (homing, CoreXY, test square, travel limits) | Passes |
 | Pen lift with springs | No interference at `servo` = -5° and +20° |
@@ -28,7 +28,7 @@ In addition, the four corners of the travel area with `servo` = +20°.
 Result:
 
 - Intended contacts of the endstops only: Y at `gy` = 407, X at `cx` = -219.
-- One collision at `gy` = 75 and `cx` = -219: the pen hits the frame bracket. This is an overrun over the X switch at the front left. It does not occur in operation because homing moves Y first, to the rear, and only then X to the left ([ADR 0017](./adr/0017-homing-y-before-x.md)).
+- One collision at `gy` = 75 and `cx` = -219: the pen hits the frame bracket. This is an overrun over the X switch at the front left. It does not occur in operation because homing moves Y first, to the rear, and only then X to the left ([ADR 0018](./adr/0018-homing-y-before-x.md)).
 
 ## Other checks
 

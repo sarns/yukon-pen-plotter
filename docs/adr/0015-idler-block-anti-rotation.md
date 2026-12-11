@@ -1,4 +1,4 @@
-# 0014. Anti-rotation of the front idler blocks
+# 15. Anti-rotation of the front idler blocks
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -28,11 +28,11 @@ Not documented at the time. The design record only states the chosen solution.
 ### Negative
 
 - The foot ends 0.5 mm before the rail start. This is a small clearance.
-- The front idlers are the only idlers with a one-sided axle (M5 × 16 into a thread insert in the block, lever about 5 mm). The design assumes this is acceptable at about 50 N belt pull. Whether the idler tilts under load is only visible after assembly. If so, add a bridge as at the rear ([0009](0009-corner-bridges.md)).
+- The front idlers are the only idlers with a one-sided axle (M5 × 16 into a thread insert in the block, lever about 5 mm). The design assumes this is acceptable at about 50 N belt pull. Whether the idler tilts under load is only visible after assembly. If so, add a bridge as at the rear ([0012](0012-corner-bridges.md)).
 
 ## Related
 
-- [0003 CoreXY with two belt planes](0003-corexy-two-belt-planes.md)
-- [0009 Corner bridges](0009-corner-bridges.md)
-- [0019 Hammer nuts](0019-hammer-nuts.md)
+- [0008 CoreXY with two belt planes](0008-corexy-two-belt-planes.md)
+- [0012 Corner bridges](0012-corner-bridges.md)
+- [0020 Hammer nuts](0020-hammer-nuts.md)
 - [../design.md](../design.md), [../open-issues.md](../open-issues.md)

@@ -1,4 +1,4 @@
-# 0018. KW4-3Z-3 endstop switches
+# 19. KW4-3Z-3 endstop switches
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -12,7 +12,7 @@ The first bill of materials listed a miniature lever switch of 12 × 6 × 6 mm f
 Use the KW4-3Z-3 microswitch from roboter-bausatz.de, €0.86 each:
 
 - 20 × 10 × 6 mm, hole spacing 10 mm, metal lever, SPDT with contacts C, NO and NC.
-- Wired as normally closed, C and NC, signal against GND ([0007](0007-endstops-nc-x-left-y-rear.md)).
+- Wired as normally closed, C and NC, signal against GND ([0010](0010-endstops-nc-x-left-y-rear.md)).
 - The holders `endstop-holder-x` and `endstop-holder-y` were changed to a hole spacing of 10 mm and the STL files re-exported.
 - Fixing: M2 × 10 with a nut, four pieces.
 
@@ -33,6 +33,6 @@ Use the KW4-3Z-3 microswitch from roboter-bausatz.de, €0.86 each:
 
 ## Related
 
-- [0007 Endstops](0007-endstops-nc-x-left-y-rear.md)
-- [0012 Yukon slot assignment](0012-yukon-slot-assignment.md)
+- [0010 Endstops](0010-endstops-nc-x-left-y-rear.md)
+- [0013 Yukon slot assignment](0013-yukon-slot-assignment.md)
 - [../design.md](../design.md), [../bom.md](../bom.md), [../wiring.md](../wiring.md), [../open-issues.md](../open-issues.md)

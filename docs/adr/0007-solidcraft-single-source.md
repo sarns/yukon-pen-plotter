@@ -1,4 +1,4 @@
-# 2. SolidCraft model as single source for geometry
+# 7. SolidCraft model as single source for geometry
 
 - Status: Accepted
 - Date: 2026-12-10

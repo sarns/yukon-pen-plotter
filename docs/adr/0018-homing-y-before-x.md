@@ -1,11 +1,11 @@
-# 0017. Homing Y first, then X
+# 18. Homing Y first, then X
 
 - Status: Accepted
 - Date: 2026-12-10
 
 ## Context
 
-The endstops are at X left and Y rear ([0007](0007-endstops-nc-x-left-y-rear.md)). The X switch is at the left end of travel. If X is homed while the gantry is still at the front, the pen sits in the front left corner. An overrun past the X switch would then hit the frame bracket there. The interference grid over the whole travel range (gy 75, 150, 230, 320, 404, 407 against cx −219, −215, −100, 0, 100, 215, plus the four corners with servo = +20°) found exactly one contact of the pen with a bracket: gy = 75, cx = −219.
+The endstops are at X left and Y rear ([0010](0010-endstops-nc-x-left-y-rear.md)). The X switch is at the left end of travel. If X is homed while the gantry is still at the front, the pen sits in the front left corner. An overrun past the X switch would then hit the frame bracket there. The interference grid over the whole travel range (gy 75, 150, 230, 320, 404, 407 against cx −219, −215, −100, 0, 100, 215, plus the four corners with servo = +20°) found exactly one contact of the pen with a bracket: gy = 75, cx = −219.
 
 ## Decision
 
@@ -35,6 +35,6 @@ After homing the pen is at about X3 Y326 (switch position plus the 3 mm back-off
 
 ## Related
 
-- [0007 Endstops](0007-endstops-nc-x-left-y-rear.md)
-- [0016 Corner brackets](0016-standard-corner-brackets.md)
+- [0010 Endstops](0010-endstops-nc-x-left-y-rear.md)
+- [0017 Corner brackets](0017-standard-corner-brackets.md)
 - [../verification.md](../verification.md), [../../firmware/README.md](../../firmware/README.md)

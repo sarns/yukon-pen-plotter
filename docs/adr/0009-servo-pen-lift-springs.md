@@ -1,6 +1,6 @@
-# 6. Servo pen lift with spring-loaded pen holder
+# 9. Servo pen lift with spring-loaded pen holder
 
-- Status: Accepted, amended by [0015](0015-steel-pins-from-below.md)
+- Status: Accepted, amended by [0016](0016-steel-pins-from-below.md)
 - Date: 2026-12-10
 
 ## Context
@@ -19,7 +19,7 @@ The pen must lift between strokes and press on the paper with a light, even forc
 ## Alternatives considered
 
 - Lift by gravity only, no spring (the first design, lift 7.5 mm): replaced when the springs were added. The reason for the change was not documented at the time.
-- Firmware pen control through spindle codes only: not documented for the Yukon. The FluidNC variant (see [0010](0010-dlc32-fluidnc.md)) used Z because common G-code generators emit Z moves.
+- Firmware pen control through spindle codes only: not documented for the Yukon. The earlier FluidNC variant used Z because common G-code generators emit Z moves.
 
 ## Consequences
 
@@ -37,7 +37,7 @@ The pen must lift between strokes and press on the paper with a light, even forc
 
 ## Related
 
-- [0015](0015-steel-pins-from-below.md) (how the pins are mounted)
-- [0021](0021-soldered-servo-cable.md)
+- [0016](0016-steel-pins-from-below.md) (how the pins are mounted)
+- [0022](0022-soldered-servo-cable.md)
 - [../design.md](../design.md)
 - [../../firmware/README.md](../../firmware/README.md)

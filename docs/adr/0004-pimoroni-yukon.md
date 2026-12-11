@@ -1,11 +1,11 @@
-# 11. Pimoroni Yukon with custom MicroPython firmware
+# 4. Pimoroni Yukon as electronic controller
 
 - Status: Accepted
 - Date: 2026-12-10
 
 ## Context
 
-[0010](0010-dlc32-fluidnc.md) chose a DLC32 with FluidNC. That choice was replaced by the Pimoroni Yukon. The sources do not say why. The commit that made the change lists the new firmware and the updated bill of materials only. Pimoroni has its own plotter example for the Yukon with a stepper class, `OkayStepper`.
+The plotter needs a controller for two stepper motors, a servo and two endstops that accepts G-code. A DLC32 board with FluidNC was considered first. It was replaced by the Pimoroni Yukon. The sources do not say why. Pimoroni has its own plotter example for the Yukon with a stepper class, `OkayStepper`.
 
 ## Decision
 
@@ -21,7 +21,7 @@ Controller: Pimoroni Yukon (RP2040, six module slots, XT30 power input, 5 to 17 
 
 ## Alternatives considered
 
-- MKS DLC32 with FluidNC ([0010](0010-dlc32-fluidnc.md)): about EUR 54 cheaper, but never tested.
+- MKS DLC32 (ESP32) with FluidNC and two TMC2209 drivers: about EUR 54 cheaper, but never tested.
 - Proto module instead of Quad Servo Direct for the endstop inputs: saves EUR 1.19, but needs soldering and own pull-ups (listed as a saving option, not taken).
 
 ## Consequences
@@ -41,9 +41,8 @@ Controller: Pimoroni Yukon (RP2040, six module slots, XT30 power input, 5 to 17 
 
 ## Related
 
-- [0010](0010-dlc32-fluidnc.md)
-- [0012](0012-yukon-slot-assignment.md)
-- [0022](0022-yukon-mount-no-dc-jack.md)
+- [0013](0013-yukon-slot-assignment.md)
+- [0023](0023-yukon-mount-no-dc-jack.md)
 - [../bom.md](../bom.md)
 - [../wiring.md](../wiring.md)
 - [../../firmware/README.md](../../firmware/README.md)

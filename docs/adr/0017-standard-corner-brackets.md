@@ -1,11 +1,11 @@
-# 0016. Four standard aluminium corner brackets S206WS20A
+# 17. Four standard aluminium corner brackets S206WS20A
 
 - Status: Accepted
 - Date: 2026-12-10
 
 ## Context
 
-The frame ([0004](0004-frame-2020-slot6.md)) first used two inside brackets at the rear corners and two printed corner plates (70 × 18 × 4 mm, PETG) on the outside of the front corners. The front corners had no inside brackets because the pen travelled to the front profile at gy = 65, so inside angles did not fit there.
+The frame ([0005](0005-aluminium-extrusion-frame.md)) first used two inside brackets at the rear corners and two printed corner plates (70 × 18 × 4 mm, PETG) on the outside of the front corners. The front corners had no inside brackets because the pen travelled to the front profile at gy = 65, so inside angles did not fit there.
 
 ## Decision
 
@@ -36,7 +36,7 @@ Use four identical standard inside brackets 20 × 20 for slot 6 in all corners: 
 
 ## Related
 
-- [0004 Frame 2020 slot 6](0004-frame-2020-slot6.md)
-- [0017 Homing Y before X](0017-homing-y-before-x.md)
-- [0019 Hammer nuts](0019-hammer-nuts.md)
+- [0005 Frame 2020 slot 6](0005-aluminium-extrusion-frame.md)
+- [0018 Homing Y before X](0018-homing-y-before-x.md)
+- [0020 Hammer nuts](0020-hammer-nuts.md)
 - [../design.md](../design.md), [../bom.md](../bom.md), [../verification.md](../verification.md), [../open-issues.md](../open-issues.md)

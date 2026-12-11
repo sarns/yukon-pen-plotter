@@ -1,6 +1,6 @@
-# 7. Normally-closed endstops, X left and Y rear
+# 10. Normally-closed endstops, X left and Y rear
 
-- Status: Accepted (switch model changed by [0018](0018-kw4-endstop-switch.md))
+- Status: Accepted (switch model changed by [0019](0019-kw4-endstop-switch.md))
 - Date: 2026-12-10
 
 ## Context
@@ -32,15 +32,15 @@ Two endstops, one for X and one for Y, wired as normally-closed (NC) contacts be
 
 ### Negative
 
-- The pen travels into the front-left corner when homing X. The homing order is therefore Y first (see [0017](0017-homing-y-before-x.md)).
+- The pen travels into the front-left corner when homing X. The homing order is therefore Y first (see [0018](0018-homing-y-before-x.md)).
 - Only two switches: no upper limits other than soft limits while drawing.
 - Position of the mounting holes relative to the lever was not measured on the real switch.
 
 ## Related
 
-- [0017](0017-homing-y-before-x.md)
-- [0018](0018-kw4-endstop-switch.md)
-- [0012](0012-yukon-slot-assignment.md)
+- [0018](0018-homing-y-before-x.md)
+- [0019](0019-kw4-endstop-switch.md)
+- [0013](0013-yukon-slot-assignment.md)
 - [../design.md](../design.md)
 - [../wiring.md](../wiring.md)
 - [../../firmware/README.md](../../firmware/README.md)

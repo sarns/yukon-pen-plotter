@@ -2,7 +2,7 @@
 
 Firmware: Pimoroni's MicroPython with the Yukon library, with the files from `src/` on top. The motion logic (`src/plotter.py`) is checked on the PC in a simulation (`tools/simulation.py`). **Nothing has been tested on the real build yet.** All values marked `CHECK` in `src/config.py` must be set during the first build.
 
-See also: [wiring](../docs/wiring.md), [ADR 0012: Yukon slot assignment](../docs/adr/0012-yukon-slot-assignment.md), [ADR 0017: homing Y before X](../docs/adr/0017-homing-y-before-x.md).
+See also: [wiring](../docs/wiring.md), [ADR 0013: Yukon slot assignment](../docs/adr/0013-yukon-slot-assignment.md), [ADR 0018: homing Y before X](../docs/adr/0018-homing-y-before-x.md).
 
 ## Files
 
@@ -26,7 +26,7 @@ See also: [wiring](../docs/wiring.md), [ADR 0012: Yukon slot assignment](../docs
 | 5 | Quad Servo Direct | End switch X on connector 1, end switch Y on connector 3 |
 | 4, 6 | free | |
 
-Why these slots: the stepper motors run on the PWM hardware of the RP2040. Slots 1 and 5 share PWM channels, and so do slots 2 and 6. So the motors go in slots 1 and 2. Slot 5 only uses its pins as inputs, which does not disturb the PWM of slot 1 (Pimoroni's own plotter example does the same). See [ADR 0012](../docs/adr/0012-yukon-slot-assignment.md).
+Why these slots: the stepper motors run on the PWM hardware of the RP2040. Slots 1 and 5 share PWM channels, and so do slots 2 and 6. So the motors go in slots 1 and 2. Slot 5 only uses its pins as inputs, which does not disturb the PWM of slot 1 (Pimoroni's own plotter example does the same). See [ADR 0013](../docs/adr/0013-yukon-slot-assignment.md).
 
 **Finding the motor coils:** the 17HS4417 motors have open cable ends. Use a multimeter to find the two pairs with approx. 1.5 ohm (usually black/green and red/blue, CHECK). Connect one pair to output 1 and the other to output 2 of the screw terminals.
 
@@ -127,7 +127,7 @@ The DRV8424P on the motor module limits the current in fixed steps (`CURRENT_LIM
 
 ## 8. Homing
 
-Push the carriage and gantry by hand to the middle. Then press button **B** or send `$H`. Sequence: pen up, Y to the rear until the switch, 3 mm back, approach again slowly, then X to the left the same way. Y goes first so that the pen does not end up in the front corner with the frame bracket when approaching X (see [ADR 0017](../docs/adr/0017-homing-y-before-x.md)). Afterwards the pen is at X3 Y326.
+Push the carriage and gantry by hand to the middle. Then press button **B** or send `$H`. Sequence: pen up, Y to the rear until the switch, 3 mm back, approach again slowly, then X to the left the same way. Y goes first so that the pen does not end up in the front corner with the frame bracket when approaching X (see [ADR 0018](../docs/adr/0018-homing-y-before-x.md)). Afterwards the pen is at X3 Y326.
 
 Stop: press **BOOT** (stops after the current segment). If needed, pull the power supply. If an axis moves the wrong way (away from the switch), press BOOT at once and repeat section 6.
 

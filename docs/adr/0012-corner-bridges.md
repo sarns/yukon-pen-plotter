@@ -1,4 +1,4 @@
-# 9. Corner bridges above the rear corner idlers
+# 12. Corner bridges above the rear corner idlers
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -35,7 +35,7 @@ Each rear corner idler axle is supported above by a printed corner bridge (left 
 
 ## Related
 
-- [0003](0003-corexy-two-belt-planes.md)
-- [0014](0014-idler-block-anti-rotation.md)
+- [0008](0008-corexy-two-belt-planes.md)
+- [0015](0015-idler-block-anti-rotation.md)
 - [../design.md](../design.md)
 - [../open-issues.md](../open-issues.md)

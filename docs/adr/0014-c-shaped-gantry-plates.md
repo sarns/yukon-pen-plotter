@@ -1,4 +1,4 @@
-# 0013. C-shaped gantry plates instead of four separate plates
+# 14. C-shaped gantry plates instead of four separate plates
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -36,7 +36,7 @@ Lower and upper plate are one printed part per side (`gantry-plate-left`, `gantr
 
 ## Related
 
-- [0003 CoreXY with two belt planes](0003-corexy-two-belt-planes.md)
-- [0008 Drag chains](0008-drag-chains.md)
-- [0020 DIN 912 screw lengths](0020-din912-screw-lengths.md)
+- [0008 CoreXY with two belt planes](0008-corexy-two-belt-planes.md)
+- [0011 Drag chains](0011-drag-chains.md)
+- [0021 DIN 912 screw lengths](0021-din912-screw-lengths.md)
 - [../design.md](../design.md), [../open-issues.md](../open-issues.md)

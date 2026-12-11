@@ -1,11 +1,11 @@
-# 0019. Slot-6 hammer nuts instead of sliding T-nuts
+# 20. Slot-6 hammer nuts instead of sliding T-nuts
 
 - Status: Accepted
 - Date: 2026-12-10
 
 ## Context
 
-The frame uses slot-6 profiles ([0004](0004-frame-2020-slot6.md)). The first bill of materials listed sliding T-nuts M5 from alu-verkauf.de at €0.43 each. Sliding nuts must be pushed in from the profile end before assembly.
+The frame uses slot-6 profiles ([0005](0005-aluminium-extrusion-frame.md)). The first bill of materials listed sliding T-nuts M5 from alu-verkauf.de at €0.43 each. Sliding nuts must be pushed in from the profile end before assembly.
 
 ## Decision
 
@@ -25,11 +25,11 @@ Use hammer nuts (drop-in T-nuts) for slot 6 from roboter-bausatz.de: €0.20 eac
 ### Negative
 
 - Fit is uncertain. The M4 nuts are listed for V-slot. A review of the M3 hammer nuts says they did not fit the shop's profiles. The profile here comes from alu-verkauf.de. Order spares and test before assembly.
-- The screw lengths assume flat nuts for slot 6. Check the nut height when buying ([0020](0020-din912-screw-lengths.md)).
+- The screw lengths assume flat nuts for slot 6. Check the nut height when buying ([0021](0021-din912-screw-lengths.md)).
 - The CAD model simplifies the nuts as blocks with a 3.6 mm deep chamber.
 
 ## Related
 
-- [0004 Frame 2020 slot 6](0004-frame-2020-slot6.md)
-- [0020 DIN 912 screw lengths](0020-din912-screw-lengths.md)
+- [0005 Frame 2020 slot 6](0005-aluminium-extrusion-frame.md)
+- [0021 DIN 912 screw lengths](0021-din912-screw-lengths.md)
 - [../bom.md](../bom.md), [../design.md](../design.md), [../open-issues.md](../open-issues.md)

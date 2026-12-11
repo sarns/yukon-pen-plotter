@@ -12,7 +12,7 @@ State: 2026-12-10. Nothing is built. Every item below is open.
 - [ ] Frame brackets S206WS20A: dimensions and scope of delivery are not on the shop page, the model assumes them ([design.md](./design.md#frame-corners)). Measure after purchase. Before the first drawing check that the pen stays clear in the front corners at `gy` = 75. Otherwise raise `Y_MIN` in `config.py`.
 - [ ] Slot nuts are simplified as boxes with a 3.6 mm deep chamber. The screw lengths apply to flat slot nuts for slot 6. Check the height when buying.
 - [ ] Fit of the slot nuts from roboter-bausatz.de: the M4 nuts are listed for "V-Slot", and a review says the M3 hammer nuts did not fit the shop's profiles. The profile comes from alu-verkauf.de. Order a few extra and test before assembly.
-- [ ] Fit of the hammer nuts in the AV profiles ([ADR 0019](./adr/0019-hammer-nuts.md)) is not tested.
+- [ ] Fit of the hammer nuts in the AV profiles ([ADR 0020](./adr/0020-hammer-nuts.md)) is not tested.
 - [ ] Gantry plates: the two M4 slot nuts sit 0.5 mm apart. That holds for slot nuts up to 10 mm long, longer ones do not fit.
 
 ## Motion
@@ -35,7 +35,7 @@ State: 2026-12-10. Nothing is built. Every item below is open.
 - [ ] Values marked `CHECK` in `config.py` must be set on the machine: motor direction, motor current, servo end positions.
 - [ ] Unknown whether `OkayStepper` can deliver the step rate of up to 3200 microsteps/s per motor without jerking.
 - [ ] Yukon model: it contains Big Motor and Proto modules instead of the stepper and servo modules. Height and position of the terminals of the real modules are not checked.
-- [ ] KW4-3Z-3 endstop: position of the mounting holes relative to the lever is not measured. The holder assumes holes centred in the housing ([ADR 0018](./adr/0018-kw4-endstop-switch.md)).
+- [ ] KW4-3Z-3 endstop: position of the mounting holes relative to the lever is not measured. The holder assumes holes centred in the housing ([ADR 0019](./adr/0019-kw4-endstop-switch.md)).
 
 ## Wiring and cable routing
 

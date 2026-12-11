@@ -1,6 +1,6 @@
-# 0015. Pen-holder steel pins pressed in from below
+# 16. Pen-holder steel pins pressed in from below
 
-- Status: Accepted, amends [0006](0006-servo-pen-lift-springs.md)
+- Status: Accepted, amends [0009](0009-servo-pen-lift-springs.md)
 - Date: 2026-12-10
 
 ## Context
@@ -34,5 +34,5 @@ The pen holder slides on two steel pins of Ø 3 mm between the upper and lower l
 
 ## Related
 
-- [0006 Servo pen lift with springs](0006-servo-pen-lift-springs.md)
+- [0009 Servo pen lift with springs](0009-servo-pen-lift-springs.md)
 - [../design.md](../design.md), [../bom.md](../bom.md), [../open-issues.md](../open-issues.md)

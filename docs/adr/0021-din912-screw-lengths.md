@@ -1,4 +1,4 @@
-# 0020. DIN 912 cap screws and screw length in slot 6
+# 21. DIN 912 cap screws and screw length in slot 6
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -39,7 +39,7 @@ Length in slot 6: clamp thickness plus about 4 mm.
 
 ## Related
 
-- [0013 C-shaped gantry plates](0013-c-shaped-gantry-plates.md)
-- [0016 Corner brackets](0016-standard-corner-brackets.md)
-- [0019 Hammer nuts](0019-hammer-nuts.md)
+- [0014 C-shaped gantry plates](0014-c-shaped-gantry-plates.md)
+- [0017 Corner brackets](0017-standard-corner-brackets.md)
+- [0020 Hammer nuts](0020-hammer-nuts.md)
 - [../design.md](../design.md), [../bom.md](../bom.md)

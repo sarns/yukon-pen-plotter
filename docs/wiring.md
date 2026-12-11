@@ -2,7 +2,7 @@
 
 State: 2026-12-10. Nothing here has been built or tested. All lengths are calculated from CAD coordinates and must be re-measured on the real build. Prices come from the linked shop pages of 2026-12-10 (status "read") or are "estimated"; "not checked" means the information was not found on the page.
 
-Related: slot assignment in [ADR 0012](adr/0012-yukon-slot-assignment.md), drag chains in [ADR 0008](adr/0008-drag-chains.md), soldered servo cable in [ADR 0021](adr/0021-soldered-servo-cable.md), firmware setup in [../firmware/README.md](../firmware/README.md). Quantities and prices of record are in [bom.md](bom.md).
+Related: slot assignment in [ADR 0013](adr/0013-yukon-slot-assignment.md), drag chains in [ADR 0011](adr/0011-drag-chains.md), soldered servo cable in [ADR 0022](adr/0022-soldered-servo-cable.md), firmware setup in [../firmware/README.md](../firmware/README.md). Quantities and prices of record are in [bom.md](bom.md).
 
 ## Assumptions
 
@@ -27,7 +27,7 @@ Related: slot assignment in [ADR 0012](adr/0012-yukon-slot-assignment.md), drag 
 
 Motor cable according to the shop page (BOM pos 6): 4 leads, black A+, green A-, red B+, blue B-. **Cable length, connector type and cross-section are not stated** (the page refers to a datasheet). The BOM says "open cable ends"; that is not on the page. Therefore each motor is extended with its own lead up to the terminals. If the motor comes with a plug, the plug is cut off or the extension gets the matching mate. If the motor cable is longer than motor-to-first-clip, it is shortened there, not coiled. The joint is soldered and insulated with heat-shrink tubing. It sits at the motor clip and does not move.
 
-According to the page the servo has 25 cm of cable (connector not stated). That only reaches the chain end at the carriage, where the solder joint to the wire sits (see [ADR 0021](adr/0021-soldered-servo-cable.md)).
+According to the page the servo has 25 cm of cable (connector not stated). That only reaches the chain end at the carriage, where the solder joint to the wire sits (see [ADR 0022](adr/0022-soldered-servo-cable.md)).
 
 ## 2. Routing in detail
 
@@ -89,7 +89,7 @@ Both fit with a large margin. A flat ribbon cable (3.5 × 1.2 mm, the assumption
 
 ## 5. Yukon pinout
 
-Matches [`firmware/src/config.py`](../firmware/src/config.py); see also [ADR 0012](adr/0012-yukon-slot-assignment.md).
+Matches [`firmware/src/config.py`](../firmware/src/config.py); see also [ADR 0013](adr/0013-yukon-slot-assignment.md).
 
 | Slot | Module | Connector | Cable |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Matches [`firmware/src/config.py`](../firmware/src/config.py); see also [ADR 001
 | XT30 | Power | Plus and minus as printed | 12 V |
 
 - **Direct module:** connect only signal and GND, **never the middle pin** (it carries 12 V and would destroy the input). Therefore use two single Dupont sockets instead of a 3-pole connector and leave the middle position empty. The order signal / V+ / GND on the module board is not checked; read the print before plugging in and check with a multimeter against the XT30 ground.
-- **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch. The KW4-3Z-3 has three solder lugs (C, NO, NC); solder the wire to C and NC and secure with heat-shrink tubing. See [ADR 0018](adr/0018-kw4-endstop-switch.md).
+- **Switches:** normally closed (NC), use contacts **C and NC** on the microswitch. The KW4-3Z-3 has three solder lugs (C, NO, NC); solder the wire to C and NC and secure with heat-shrink tubing. See [ADR 0019](adr/0019-kw4-endstop-switch.md).
 - **Servo:** brown/black wire to GND, red to V+, orange/yellow to signal. The 5 V come from the regulator of the servo module.
 - **Motor coil assignment:** according to the shop page the pairs black/green and red/blue are coil A and B. Check with a multimeter first (approx. 1.5 Ω per coil). If the direction of rotation is wrong, do not swap the terminals; change `DIRECTION_A/B` in `config.py` instead.
 

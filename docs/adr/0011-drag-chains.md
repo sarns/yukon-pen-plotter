@@ -1,4 +1,4 @@
-# 8. Cable routing in two 7 x 7 mm drag chains
+# 11. Cable routing in two 7 x 7 mm drag chains
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -32,12 +32,12 @@ Two drag chains, 7 x 7 mm inner size, bending radius 18 mm, from one metre of ch
 - Chain dimensions and bending radius must be compared with the purchased chain, otherwise holder heights need adjusting.
 - The chain price is an estimate (EUR 6.00).
 - At the assembly the belt clamps on the pen carriage must be tightened before the X chain is attached, because the chain end covers the upper clamp screws.
-- On the right, the X chain reaches the gantry plate with the carriage fully right. That is why the right plate web is shorter (see [0013](0013-c-shaped-gantry-plates.md)).
+- On the right, the X chain reaches the gantry plate with the carriage fully right. That is why the right plate web is shorter (see [0014](0014-c-shaped-gantry-plates.md)).
 
 ## Related
 
-- [0013](0013-c-shaped-gantry-plates.md)
-- [0021](0021-soldered-servo-cable.md)
+- [0014](0014-c-shaped-gantry-plates.md)
+- [0022](0022-soldered-servo-cable.md)
 - [../design.md](../design.md)
 - [../wiring.md](../wiring.md)
 - [../bom.md](../bom.md)

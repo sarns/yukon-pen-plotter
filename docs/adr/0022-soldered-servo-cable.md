@@ -1,4 +1,4 @@
-# 0021. Servo cable soldered instead of extension lead
+# 22. Servo cable soldered instead of extension lead
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -34,6 +34,6 @@ At the Yukon the cable ends in 3 Dupont sockets on the 3-pin header of the Regul
 
 ## Related
 
-- [0008 Drag chains](0008-drag-chains.md)
-- [0012 Yukon slot assignment](0012-yukon-slot-assignment.md)
+- [0011 Drag chains](0011-drag-chains.md)
+- [0013 Yukon slot assignment](0013-yukon-slot-assignment.md)
 - [../wiring.md](../wiring.md), [../bom.md](../bom.md)

@@ -1,11 +1,11 @@
-# 0012. Yukon slot assignment
+# 13. Yukon slot assignment
 
 - Status: Accepted
 - Date: 2026-12-10
 
 ## Context
 
-The Pimoroni Yukon has six module slots ([0011](0011-pimoroni-yukon.md)). The plotter needs two stepper drivers, one 5 V servo output and two digital inputs for the endstops. Stepper drivers run on the RP2040 PWM hardware. Some slots share PWM channels, so the placement of the modules matters.
+The Pimoroni Yukon has six module slots ([0004](0004-pimoroni-yukon.md)). The plotter needs two stepper drivers, one 5 V servo output and two digital inputs for the endstops. Stepper drivers run on the RP2040 PWM hardware. Some slots share PWM channels, so the placement of the modules matters.
 
 ## Decision
 
@@ -41,7 +41,7 @@ The Pimoroni Yukon has six module slots ([0011](0011-pimoroni-yukon.md)). The pl
 
 ## Related
 
-- [0011 Pimoroni Yukon](0011-pimoroni-yukon.md)
-- [0007 Endstops](0007-endstops-nc-x-left-y-rear.md)
-- [0021 Soldered servo cable](0021-soldered-servo-cable.md)
+- [0004 Pimoroni Yukon](0004-pimoroni-yukon.md)
+- [0010 Endstops](0010-endstops-nc-x-left-y-rear.md)
+- [0022 Soldered servo cable](0022-soldered-servo-cable.md)
 - [../wiring.md](../wiring.md), [../bom.md](../bom.md), [../../firmware/README.md](../../firmware/README.md)

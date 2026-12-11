@@ -1,4 +1,4 @@
-# 3. CoreXY drive with two non-crossing belt planes
+# 8. CoreXY drive with two non-crossing belt planes
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -37,7 +37,7 @@ Not documented at the time. The sources give no other kinematics that were compa
 
 ## Related
 
-- [0009](0009-corner-bridges.md) (rear idler support)
-- [0014](0014-idler-block-anti-rotation.md) (front idler blocks)
+- [0012](0012-corner-bridges.md) (rear idler support)
+- [0015](0015-idler-block-anti-rotation.md) (front idler blocks)
 - [../design.md](../design.md)
 - [../bom.md](../bom.md)

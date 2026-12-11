@@ -1,4 +1,4 @@
-# 0022. Yukon mount without panel DC jack
+# 23. Yukon mount without panel DC jack
 
 - Status: Accepted
 - Date: 2026-12-10
@@ -38,6 +38,6 @@ Before plugging in, measure the polarity. The centre pin of a 5.5 × 2.1 plug is
 
 ## Related
 
-- [0011 Pimoroni Yukon](0011-pimoroni-yukon.md)
-- [0012 Yukon slot assignment](0012-yukon-slot-assignment.md)
+- [0004 Pimoroni Yukon](0004-pimoroni-yukon.md)
+- [0013 Yukon slot assignment](0013-yukon-slot-assignment.md)
 - [../design.md](../design.md), [../wiring.md](../wiring.md), [../bom.md](../bom.md)
